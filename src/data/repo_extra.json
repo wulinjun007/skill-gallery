@@ -1,0 +1,740 @@
+[
+ {
+  "name": "ask-matt",
+  "slug": "ask-matt",
+  "desc": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+  "origin": "matt",
+  "dir": "engineering/ask-matt",
+  "install": "npx skills add mattpocock/skills --skill ask-matt",
+  "cover": "covers/ask-matt.svg"
+ },
+ {
+  "name": "code-review",
+  "slug": "code-review",
+  "desc": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \\\"review since X\\\".",
+  "origin": "matt",
+  "dir": "engineering/code-review",
+  "install": "npx skills add mattpocock/skills --skill code-review",
+  "cover": "covers/code-review.svg"
+ },
+ {
+  "name": "codebase-design",
+  "slug": "codebase-design",
+  "desc": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+  "origin": "matt",
+  "dir": "engineering/codebase-design",
+  "install": "npx skills add mattpocock/skills --skill codebase-design",
+  "cover": "covers/codebase-design.svg"
+ },
+ {
+  "name": "diagnosing-bugs",
+  "slug": "diagnosing-bugs",
+  "desc": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+  "origin": "matt",
+  "dir": "engineering/diagnosing-bugs",
+  "install": "npx skills add mattpocock/skills --skill diagnosing-bugs",
+  "cover": "covers/diagnosing-bugs.svg"
+ },
+ {
+  "name": "domain-modeling",
+  "slug": "domain-modeling",
+  "desc": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+  "origin": "matt",
+  "dir": "engineering/domain-modeling",
+  "install": "npx skills add mattpocock/skills --skill domain-modeling",
+  "cover": "covers/domain-modeling.svg"
+ },
+ {
+  "name": "grill-with-docs",
+  "slug": "grill-with-docs",
+  "desc": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+  "origin": "matt",
+  "dir": "engineering/grill-with-docs",
+  "install": "npx skills add mattpocock/skills --skill grill-with-docs",
+  "cover": "covers/grill-with-docs.svg"
+ },
+ {
+  "name": "implement",
+  "slug": "implement",
+  "desc": "Implement a piece of work based on a spec or set of tickets.",
+  "origin": "matt",
+  "dir": "engineering/implement",
+  "install": "npx skills add mattpocock/skills --skill implement",
+  "cover": "covers/implement.svg"
+ },
+ {
+  "name": "implement-spec",
+  "slug": "implement-spec",
+  "desc": "Implement the result of /to-spec and /to-tickets in code.",
+  "origin": "matt",
+  "dir": "engineering/implement-spec",
+  "install": "npx skills add mattpocock/skills --skill implement-spec",
+  "cover": "covers/implement-spec.svg"
+ },
+ {
+  "name": "pr",
+  "slug": "pr",
+  "desc": "Use when writing a PR body.",
+  "origin": "matt",
+  "dir": "engineering/pr",
+  "install": "npx skills add mattpocock/skills --skill pr",
+  "cover": "covers/pr.svg"
+ },
+ {
+  "name": "prototype",
+  "slug": "prototype",
+  "desc": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+  "origin": "matt",
+  "dir": "engineering/prototype",
+  "install": "npx skills add mattpocock/skills --skill prototype",
+  "cover": "covers/prototype.svg"
+ },
+ {
+  "name": "research",
+  "slug": "research",
+  "desc": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+  "origin": "matt",
+  "dir": "engineering/research",
+  "install": "npx skills add mattpocock/skills --skill research",
+  "cover": "covers/research.svg"
+ },
+ {
+  "name": "setup-matt-pocock-skills",
+  "slug": "setup-matt-pocock-skills",
+  "desc": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+  "origin": "matt",
+  "dir": "engineering/setup-matt-pocock-skills",
+  "install": "npx skills add mattpocock/skills --skill setup-matt-pocock-skills",
+  "cover": "covers/setup-matt-pocock-skills.svg"
+ },
+ {
+  "name": "triage",
+  "slug": "triage",
+  "desc": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+  "origin": "matt",
+  "dir": "engineering/triage",
+  "install": "npx skills add mattpocock/skills --skill triage",
+  "cover": "covers/triage.svg"
+ },
+ {
+  "name": "wayfinder",
+  "slug": "wayfinder",
+  "desc": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+  "origin": "matt",
+  "dir": "engineering/wayfinder",
+  "install": "npx skills add mattpocock/skills --skill wayfinder",
+  "cover": "covers/wayfinder.svg"
+ },
+ {
+  "name": "wizard",
+  "slug": "wizard",
+  "desc": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can perform itself.",
+  "origin": "matt",
+  "dir": "engineering/wizard",
+  "install": "npx skills add mattpocock/skills --skill wizard",
+  "cover": "covers/wizard.svg"
+ },
+ {
+  "name": "claude-handoff",
+  "slug": "claude-handoff",
+  "desc": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+  "origin": "matt",
+  "dir": "in-progress/claude-handoff",
+  "install": "npx skills add mattpocock/skills --skill claude-handoff",
+  "cover": "covers/claude-handoff.svg"
+ },
+ {
+  "name": "ea",
+  "slug": "ea",
+  "desc": "Your executive assistant: hand it anything, it remembers what it learns, and you never manage its context.",
+  "origin": "matt",
+  "dir": "in-progress/ea",
+  "install": "npx skills add mattpocock/skills --skill ea",
+  "cover": "covers/ea.svg"
+ },
+ {
+  "name": "loop-me",
+  "slug": "loop-me",
+  "desc": "Grill me about specs for the workflows I want to build, within this workspace.",
+  "origin": "matt",
+  "dir": "in-progress/loop-me",
+  "install": "npx skills add mattpocock/skills --skill loop-me",
+  "cover": "covers/loop-me.svg"
+ },
+ {
+  "name": "perfect-docs",
+  "slug": "perfect-docs",
+  "desc": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding a check that keeps docs true to the code.",
+  "origin": "matt",
+  "dir": "in-progress/perfect-docs",
+  "install": "npx skills add mattpocock/skills --skill perfect-docs",
+  "cover": "covers/perfect-docs.svg"
+ },
+ {
+  "name": "setup-ts-deep-modules",
+  "slug": "setup-ts-deep-modules",
+  "desc": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+  "origin": "matt",
+  "dir": "in-progress/setup-ts-deep-modules",
+  "install": "npx skills add mattpocock/skills --skill setup-ts-deep-modules",
+  "cover": "covers/setup-ts-deep-modules.svg"
+ },
+ {
+  "name": "software-factory",
+  "slug": "software-factory",
+  "desc": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+  "origin": "matt",
+  "dir": "in-progress/software-factory",
+  "install": "npx skills add mattpocock/skills --skill software-factory",
+  "cover": "covers/software-factory.svg"
+ },
+ {
+  "name": "writing-beats",
+  "slug": "writing-beats",
+  "desc": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+  "origin": "matt",
+  "dir": "in-progress/writing-beats",
+  "install": "npx skills add mattpocock/skills --skill writing-beats",
+  "cover": "covers/writing-beats.svg"
+ },
+ {
+  "name": "writing-fragments",
+  "slug": "writing-fragments",
+  "desc": "Writing, explore: mine raw fragments, no structure yet.",
+  "origin": "matt",
+  "dir": "in-progress/writing-fragments",
+  "install": "npx skills add mattpocock/skills --skill writing-fragments",
+  "cover": "covers/writing-fragments.svg"
+ },
+ {
+  "name": "writing-shape",
+  "slug": "writing-shape",
+  "desc": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+  "origin": "matt",
+  "dir": "in-progress/writing-shape",
+  "install": "npx skills add mattpocock/skills --skill writing-shape",
+  "cover": "covers/writing-shape.svg"
+ },
+ {
+  "name": "git-guardrails-claude-code",
+  "slug": "git-guardrails-claude-code",
+  "desc": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+  "origin": "matt",
+  "dir": "misc/git-guardrails-claude-code",
+  "install": "npx skills add mattpocock/skills --skill git-guardrails-claude-code",
+  "cover": "covers/git-guardrails-claude-code.svg"
+ },
+ {
+  "name": "migrate-to-shoehorn",
+  "slug": "migrate-to-shoehorn",
+  "desc": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+  "origin": "matt",
+  "dir": "misc/migrate-to-shoehorn",
+  "install": "npx skills add mattpocock/skills --skill migrate-to-shoehorn",
+  "cover": "covers/migrate-to-shoehorn.svg"
+ },
+ {
+  "name": "scaffold-exercises",
+  "slug": "scaffold-exercises",
+  "desc": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+  "origin": "matt",
+  "dir": "misc/scaffold-exercises",
+  "install": "npx skills add mattpocock/skills --skill scaffold-exercises",
+  "cover": "covers/scaffold-exercises.svg"
+ },
+ {
+  "name": "teach",
+  "slug": "teach",
+  "desc": "Teach the user a new skill or concept, within this workspace.",
+  "origin": "matt",
+  "dir": "productivity/teach",
+  "install": "npx skills add mattpocock/skills --skill teach",
+  "cover": "covers/teach.svg"
+ },
+ {
+  "name": "to-questionnaire",
+  "slug": "to-questionnaire",
+  "desc": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+  "origin": "matt",
+  "dir": "productivity/to-questionnaire",
+  "install": "npx skills add mattpocock/skills --skill to-questionnaire",
+  "cover": "covers/to-questionnaire.svg"
+ },
+ {
+  "name": "wait-what",
+  "slug": "wait-what",
+  "desc": "Stop. That last message did not land: re-pitch it.",
+  "origin": "matt",
+  "dir": "productivity/wait-what",
+  "install": "npx skills add mattpocock/skills --skill wait-what",
+  "cover": "covers/wait-what.svg"
+ },
+ {
+  "name": "writing-for-agents",
+  "slug": "writing-for-agents",
+  "desc": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+  "origin": "matt",
+  "dir": "productivity/writing-for-agents",
+  "install": "npx skills add mattpocock/skills --skill writing-for-agents",
+  "cover": "covers/writing-for-agents.svg"
+ },
+ {
+  "name": "architect",
+  "slug": "architect",
+  "desc": "Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. Use for /architect, 'architect this', 'design this', or non-trivial work where jumping to code would lock in the wrong shape.",
+  "origin": "pstack",
+  "dir": "architect",
+  "install": "npx skills add backnotprop/pstack --skill architect",
+  "cover": "covers/architect.svg"
+ },
+ {
+  "name": "arena",
+  "slug": "arena",
+  "desc": "Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. Use for /arena, 'arena this', 'throw it in the arena', or when one attempt at a non-trivial artifact would lock in the wrong shape.",
+  "origin": "pstack",
+  "dir": "arena",
+  "install": "npx skills add backnotprop/pstack --skill arena",
+  "cover": "covers/arena.svg"
+ },
+ {
+  "name": "automate-me",
+  "slug": "automate-me",
+  "desc": "Use for \\\"automate me\\\", \\\"create/update/refresh my -mode skill\\\", \\\"turn/capture my preferences or working style into a skill\\\", or wanting agents to follow how the user works. Drafts or revises a personal -mode skill via create-skill + unslop, optionally pulling fresh evidence from recent transcripts.",
+  "origin": "pstack",
+  "dir": "automate-me",
+  "install": "npx skills add backnotprop/pstack --skill automate-me",
+  "cover": "covers/automate-me.svg"
+ },
+ {
+  "name": "benchmark-checklist",
+  "slug": "benchmark-checklist",
+  "desc": "Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. Use when you run a benchmark or report a speedup or regression you measured.",
+  "origin": "pstack",
+  "dir": "benchmark-checklist",
+  "install": "npx skills add backnotprop/pstack --skill benchmark-checklist",
+  "cover": "covers/benchmark-checklist.svg"
+ },
+ {
+  "name": "blast-radius",
+  "slug": "blast-radius",
+  "desc": "Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. Use for 'blast radius of X', 'what could this break', or reviewing a small diff you don't trust.",
+  "origin": "pstack",
+  "dir": "blast-radius",
+  "install": "npx skills add backnotprop/pstack --skill blast-radius",
+  "cover": "covers/blast-radius.svg"
+ },
+ {
+  "name": "create-formal-verification-skill",
+  "slug": "create-formal-verification-skill",
+  "desc": "Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. Use for /create-formal-verification-skill, \\\"model-check this race\\\", \\\"prove this invariant\\\", or when concurrency, retries, state machines, parsers, or unsafe code need more than tests.",
+  "origin": "pstack",
+  "dir": "create-formal-verification-skill",
+  "install": "npx skills add backnotprop/pstack --skill create-formal-verification-skill",
+  "cover": "covers/create-formal-verification-skill.svg"
+ },
+ {
+  "name": "figure-it-out",
+  "slug": "figure-it-out",
+  "desc": "Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. Scales rigor to the task, runs a hypothesis loop, and logs decisions. Use for /figure-it-out or 'figure it out'.",
+  "origin": "pstack",
+  "dir": "figure-it-out",
+  "install": "npx skills add backnotprop/pstack --skill figure-it-out",
+  "cover": "covers/figure-it-out.svg"
+ },
+ {
+  "name": "how",
+  "slug": "how",
+  "desc": "Use for \\\"how does X work\\\", code walkthroughs before changing something, and placement / ownership / layering questions (\\\"where should this live\\\", \\\"which package owns this\\\", \\\"is this the right layer\\\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation.",
+  "origin": "pstack",
+  "dir": "how",
+  "install": "npx skills add backnotprop/pstack --skill how",
+  "cover": "covers/how.svg"
+ },
+ {
+  "name": "interrogate",
+  "slug": "interrogate",
+  "desc": "Use for \\\"interrogate\\\", \\\"adversarial review\\\", \\\"multi-model review\\\", \\\"challenge this\\\", \\\"stress test this code\\\", \\\"find blind spots\\\", or \\\"tear this apart\\\". Adversaries try to break a change or design, and only findings proven by a run survive.",
+  "origin": "pstack",
+  "dir": "interrogate",
+  "install": "npx skills add backnotprop/pstack --skill interrogate",
+  "cover": "covers/interrogate.svg"
+ },
+ {
+  "name": "ketchup",
+  "slug": "ketchup",
+  "desc": "Catch the user up on what changed in this chat since their last message, in plain words and small visuals. List every item waiting on them with what they need to decide it from the reply alone. Use for /ketchup.",
+  "origin": "pstack",
+  "dir": "ketchup",
+  "install": "npx skills add backnotprop/pstack --skill ketchup",
+  "cover": "covers/ketchup.svg"
+ },
+ {
+  "name": "ketchup-video",
+  "slug": "ketchup-video",
+  "desc": "Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. Use for /ketchup-video.",
+  "origin": "pstack",
+  "dir": "ketchup-video",
+  "install": "npx skills add backnotprop/pstack --skill ketchup-video",
+  "cover": "covers/ketchup-video.svg"
+ },
+ {
+  "name": "maintain-formal-verification-skill",
+  "slug": "maintain-formal-verification-skill",
+  "desc": "Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to describe the code as it is now, rerun, and say whether each failure is drift in the verification or a bug in the code. Use for /maintain-formal-verification-skill, \\\"is the model still true to the code\\\", or after merges and refactors that touched verified code without rechecking it.",
+  "origin": "pstack",
+  "dir": "maintain-formal-verification-skill",
+  "install": "npx skills add backnotprop/pstack --skill maintain-formal-verification-skill",
+  "cover": "covers/maintain-formal-verification-skill.svg"
+ },
+ {
+  "name": "maintain-verification-skill",
+  "slug": "maintain-verification-skill",
+  "desc": "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of proven corrections. Use for /maintain-verification-skill or \\\"audit the verify skill\\\".",
+  "origin": "pstack",
+  "dir": "maintain-verification-skill",
+  "install": "npx skills add backnotprop/pstack --skill maintain-verification-skill",
+  "cover": "covers/maintain-verification-skill.svg"
+ },
+ {
+  "name": "make-bot-ui",
+  "slug": "make-bot-ui",
+  "desc": ">- Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on Tailscale.",
+  "origin": "pstack",
+  "dir": "make-bot-ui",
+  "install": "npx skills add backnotprop/pstack --skill make-bot-ui",
+  "cover": "covers/make-bot-ui.svg"
+ },
+ {
+  "name": "no-comments",
+  "slug": "no-comments",
+  "desc": "Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.",
+  "origin": "pstack",
+  "dir": "no-comments",
+  "install": "npx skills add backnotprop/pstack --skill no-comments",
+  "cover": "covers/no-comments.svg"
+ },
+ {
+  "name": "poteto-help",
+  "slug": "poteto-help",
+  "desc": "Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.",
+  "origin": "pstack",
+  "dir": "poteto-help",
+  "install": "npx skills add backnotprop/pstack --skill poteto-help",
+  "cover": "covers/poteto-help.svg"
+ },
+ {
+  "name": "poteto-mode",
+  "slug": "poteto-mode",
+  "desc": "poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. Use for poteto, /poteto-mode, or requests to work in this style.",
+  "origin": "pstack",
+  "dir": "poteto-mode",
+  "install": "npx skills add backnotprop/pstack --skill poteto-mode",
+  "cover": "covers/poteto-mode.svg"
+ },
+ {
+  "name": "principle-attack-the-premise",
+  "slug": "principle-attack-the-premise",
+  "desc": "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.",
+  "origin": "pstack",
+  "dir": "principle-attack-the-premise",
+  "install": "npx skills add backnotprop/pstack --skill principle-attack-the-premise",
+  "cover": "covers/principle-attack-the-premise.svg"
+ },
+ {
+  "name": "principle-boundary-discipline",
+  "slug": "principle-boundary-discipline",
+  "desc": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
+  "origin": "pstack",
+  "dir": "principle-boundary-discipline",
+  "install": "npx skills add backnotprop/pstack --skill principle-boundary-discipline",
+  "cover": "covers/principle-boundary-discipline.svg"
+ },
+ {
+  "name": "principle-build-the-lever",
+  "slug": "principle-build-the-lever",
+  "desc": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
+  "origin": "pstack",
+  "dir": "principle-build-the-lever",
+  "install": "npx skills add backnotprop/pstack --skill principle-build-the-lever",
+  "cover": "covers/principle-build-the-lever.svg"
+ },
+ {
+  "name": "principle-encode-lessons-in-structure",
+  "slug": "principle-encode-lessons-in-structure",
+  "desc": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.",
+  "origin": "pstack",
+  "dir": "principle-encode-lessons-in-structure",
+  "install": "npx skills add backnotprop/pstack --skill principle-encode-lessons-in-structure",
+  "cover": "covers/principle-encode-lessons-in-structure.svg"
+ },
+ {
+  "name": "principle-exhaust-the-design-space",
+  "slug": "principle-exhaust-the-design-space",
+  "desc": "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.",
+  "origin": "pstack",
+  "dir": "principle-exhaust-the-design-space",
+  "install": "npx skills add backnotprop/pstack --skill principle-exhaust-the-design-space",
+  "cover": "covers/principle-exhaust-the-design-space.svg"
+ },
+ {
+  "name": "principle-experience-first",
+  "slug": "principle-experience-first",
+  "desc": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+  "origin": "pstack",
+  "dir": "principle-experience-first",
+  "install": "npx skills add backnotprop/pstack --skill principle-experience-first",
+  "cover": "covers/principle-experience-first.svg"
+ },
+ {
+  "name": "principle-explain-the-number",
+  "slug": "principle-explain-the-number",
+  "desc": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.",
+  "origin": "pstack",
+  "dir": "principle-explain-the-number",
+  "install": "npx skills add backnotprop/pstack --skill principle-explain-the-number",
+  "cover": "covers/principle-explain-the-number.svg"
+ },
+ {
+  "name": "principle-fix-root-causes",
+  "slug": "principle-fix-root-causes",
+  "desc": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.",
+  "origin": "pstack",
+  "dir": "principle-fix-root-causes",
+  "install": "npx skills add backnotprop/pstack --skill principle-fix-root-causes",
+  "cover": "covers/principle-fix-root-causes.svg"
+ },
+ {
+  "name": "principle-foundational-thinking",
+  "slug": "principle-foundational-thinking",
+  "desc": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
+  "origin": "pstack",
+  "dir": "principle-foundational-thinking",
+  "install": "npx skills add backnotprop/pstack --skill principle-foundational-thinking",
+  "cover": "covers/principle-foundational-thinking.svg"
+ },
+ {
+  "name": "principle-guard-the-context-window",
+  "slug": "principle-guard-the-context-window",
+  "desc": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
+  "origin": "pstack",
+  "dir": "principle-guard-the-context-window",
+  "install": "npx skills add backnotprop/pstack --skill principle-guard-the-context-window",
+  "cover": "covers/principle-guard-the-context-window.svg"
+ },
+ {
+  "name": "principle-laziness-protocol",
+  "slug": "principle-laziness-protocol",
+  "desc": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+  "origin": "pstack",
+  "dir": "principle-laziness-protocol",
+  "install": "npx skills add backnotprop/pstack --skill principle-laziness-protocol",
+  "cover": "covers/principle-laziness-protocol.svg"
+ },
+ {
+  "name": "principle-make-operations-idempotent",
+  "slug": "principle-make-operations-idempotent",
+  "desc": "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs.",
+  "origin": "pstack",
+  "dir": "principle-make-operations-idempotent",
+  "install": "npx skills add backnotprop/pstack --skill principle-make-operations-idempotent",
+  "cover": "covers/principle-make-operations-idempotent.svg"
+ },
+ {
+  "name": "principle-migrate-callers-then-delete-legacy-apis",
+  "slug": "principle-migrate-callers-then-delete-legacy-apis",
+  "desc": "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.",
+  "origin": "pstack",
+  "dir": "principle-migrate-callers-then-delete-legacy-apis",
+  "install": "npx skills add backnotprop/pstack --skill principle-migrate-callers-then-delete-legacy-apis",
+  "cover": "covers/principle-migrate-callers-then-delete-legacy-apis.svg"
+ },
+ {
+  "name": "principle-minimize-reader-load",
+  "slug": "principle-minimize-reader-load",
+  "desc": "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.",
+  "origin": "pstack",
+  "dir": "principle-minimize-reader-load",
+  "install": "npx skills add backnotprop/pstack --skill principle-minimize-reader-load",
+  "cover": "covers/principle-minimize-reader-load.svg"
+ },
+ {
+  "name": "principle-model-the-domain",
+  "slug": "principle-model-the-domain",
+  "desc": "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.",
+  "origin": "pstack",
+  "dir": "principle-model-the-domain",
+  "install": "npx skills add backnotprop/pstack --skill principle-model-the-domain",
+  "cover": "covers/principle-model-the-domain.svg"
+ },
+ {
+  "name": "principle-never-block-on-the-human",
+  "slug": "principle-never-block-on-the-human",
+  "desc": "Apply when tempted to ask 'should I do X?' on reversible work.",
+  "origin": "pstack",
+  "dir": "principle-never-block-on-the-human",
+  "install": "npx skills add backnotprop/pstack --skill principle-never-block-on-the-human",
+  "cover": "covers/principle-never-block-on-the-human.svg"
+ },
+ {
+  "name": "principle-outcome-oriented-execution",
+  "slug": "principle-outcome-oriented-execution",
+  "desc": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+  "origin": "pstack",
+  "dir": "principle-outcome-oriented-execution",
+  "install": "npx skills add backnotprop/pstack --skill principle-outcome-oriented-execution",
+  "cover": "covers/principle-outcome-oriented-execution.svg"
+ },
+ {
+  "name": "principle-prove-it-works",
+  "slug": "principle-prove-it-works",
+  "desc": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.",
+  "origin": "pstack",
+  "dir": "principle-prove-it-works",
+  "install": "npx skills add backnotprop/pstack --skill principle-prove-it-works",
+  "cover": "covers/principle-prove-it-works.svg"
+ },
+ {
+  "name": "principle-redesign-from-first-principles",
+  "slug": "principle-redesign-from-first-principles",
+  "desc": "Apply when integrating a new requirement into an existing design.",
+  "origin": "pstack",
+  "dir": "principle-redesign-from-first-principles",
+  "install": "npx skills add backnotprop/pstack --skill principle-redesign-from-first-principles",
+  "cover": "covers/principle-redesign-from-first-principles.svg"
+ },
+ {
+  "name": "principle-separate-before-serializing-shared-state",
+  "slug": "principle-separate-before-serializing-shared-state",
+  "desc": "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.",
+  "origin": "pstack",
+  "dir": "principle-separate-before-serializing-shared-state",
+  "install": "npx skills add backnotprop/pstack --skill principle-separate-before-serializing-shared-state",
+  "cover": "covers/principle-separate-before-serializing-shared-state.svg"
+ },
+ {
+  "name": "principle-sequence-verifiable-units",
+  "slug": "principle-sequence-verifiable-units",
+  "desc": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
+  "origin": "pstack",
+  "dir": "principle-sequence-verifiable-units",
+  "install": "npx skills add backnotprop/pstack --skill principle-sequence-verifiable-units",
+  "cover": "covers/principle-sequence-verifiable-units.svg"
+ },
+ {
+  "name": "principle-subtract-before-you-add",
+  "slug": "principle-subtract-before-you-add",
+  "desc": "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base.",
+  "origin": "pstack",
+  "dir": "principle-subtract-before-you-add",
+  "install": "npx skills add backnotprop/pstack --skill principle-subtract-before-you-add",
+  "cover": "covers/principle-subtract-before-you-add.svg"
+ },
+ {
+  "name": "principle-test-behavior-not-implementation",
+  "slug": "principle-test-behavior-not-implementation",
+  "desc": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change.",
+  "origin": "pstack",
+  "dir": "principle-test-behavior-not-implementation",
+  "install": "npx skills add backnotprop/pstack --skill principle-test-behavior-not-implementation",
+  "cover": "covers/principle-test-behavior-not-implementation.svg"
+ },
+ {
+  "name": "principle-type-system-discipline",
+  "slug": "principle-type-system-discipline",
+  "desc": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas.",
+  "origin": "pstack",
+  "dir": "principle-type-system-discipline",
+  "install": "npx skills add backnotprop/pstack --skill principle-type-system-discipline",
+  "cover": "covers/principle-type-system-discipline.svg"
+ },
+ {
+  "name": "recall",
+  "slug": "recall",
+  "desc": "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work.",
+  "origin": "pstack",
+  "dir": "recall",
+  "install": "npx skills add backnotprop/pstack --skill recall",
+  "cover": "covers/recall.svg"
+ },
+ {
+  "name": "reflect",
+  "slug": "reflect",
+  "desc": "Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. Use when the user says reflect.",
+  "origin": "pstack",
+  "dir": "reflect",
+  "install": "npx skills add backnotprop/pstack --skill reflect",
+  "cover": "covers/reflect.svg"
+ },
+ {
+  "name": "setup-pstack",
+  "slug": "setup-pstack",
+  "desc": "Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices.",
+  "origin": "pstack",
+  "dir": "setup-pstack",
+  "install": "npx skills add backnotprop/pstack --skill setup-pstack",
+  "cover": "covers/setup-pstack.svg"
+ },
+ {
+  "name": "show-me-your-work",
+  "slug": "show-me-your-work",
+  "desc": "Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). Local by default; commit it when a reviewer needs the trail to trust the result. Use for /show-me-your-work, autonomous or multi-phase runs, or work a human reviews after stepping away.",
+  "origin": "pstack",
+  "dir": "show-me-your-work",
+  "install": "npx skills add backnotprop/pstack --skill show-me-your-work",
+  "cover": "covers/show-me-your-work.svg"
+ },
+ {
+  "name": "statechart",
+  "slug": "statechart",
+  "desc": "Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. Report shortest bug paths for TLA+, and plain-English lemma graphs, proof trees, gaps, failing steps, native code, and custom axioms for Lean 4. Use for /statechart.",
+  "origin": "pstack",
+  "dir": "statechart",
+  "install": "npx skills add backnotprop/pstack --skill statechart",
+  "cover": "covers/statechart.svg"
+ },
+ {
+  "name": "swarm",
+  "slug": "swarm",
+  "desc": "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration.",
+  "origin": "pstack",
+  "dir": "swarm",
+  "install": "npx skills add backnotprop/pstack --skill swarm",
+  "cover": "covers/swarm.svg"
+ },
+ {
+  "name": "technical-writing",
+  "slug": "technical-writing",
+  "desc": "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages.",
+  "origin": "pstack",
+  "dir": "technical-writing",
+  "install": "npx skills add backnotprop/pstack --skill technical-writing",
+  "cover": "covers/technical-writing.svg"
+ },
+ {
+  "name": "typescript-best-practices",
+  "slug": "typescript-best-practices",
+  "desc": "TypeScript best practices. Use when reading or editing any .ts or .tsx file.",
+  "origin": "pstack",
+  "dir": "typescript-best-practices",
+  "install": "npx skills add backnotprop/pstack --skill typescript-best-practices",
+  "cover": "covers/typescript-best-practices.svg"
+ },
+ {
+  "name": "unslop",
+  "slug": "unslop",
+  "desc": "Cut AI tells from any writing.",
+  "origin": "pstack",
+  "dir": "unslop",
+  "install": "npx skills add backnotprop/pstack --skill unslop",
+  "cover": "covers/unslop.svg"
+ },
+ {
+  "name": "why",
+  "slug": "why",
+  "desc": "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Returns a cited read on decisions and tradeoffs. Use how for runtime behavior.",
+  "origin": "pstack",
+  "dir": "why",
+  "install": "npx skills add backnotprop/pstack --skill why",
+  "cover": "covers/why.svg"
+ }
+]
