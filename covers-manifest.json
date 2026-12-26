@@ -1,0 +1,856 @@
+[
+ {
+  "slug": "in-your-own-words",
+  "file": "in-your-own-words.svg",
+  "title": "in your own words",
+  "kicker": "STEP 01 · RESTATE BEFORE YOU BUILD",
+  "kind": "core"
+ },
+ {
+  "slug": "grilling",
+  "file": "grilling.svg",
+  "title": "grilling",
+  "kicker": "STEP 01 · ASK UNTIL THE PATH IS CLEAR",
+  "kind": "core"
+ },
+ {
+  "slug": "reframe",
+  "file": "reframe.svg",
+  "title": "reframe",
+  "kicker": "STEP 01 · BORROW THE EXPERT WORDS",
+  "kind": "core"
+ },
+ {
+  "slug": "sharpen",
+  "file": "sharpen.svg",
+  "title": "sharpen",
+  "kicker": "STEP 01 · DEEPER, NOT BIGGER",
+  "kind": "core"
+ },
+ {
+  "slug": "to-spec",
+  "file": "to-spec.svg",
+  "title": "to-spec",
+  "kicker": "STEP 02 · SYNTHESIZE A SOURCE OF TRUTH",
+  "kind": "core"
+ },
+ {
+  "slug": "to-tickets",
+  "file": "to-tickets.svg",
+  "title": "to-tickets",
+  "kicker": "STEP 02 · SLICE VERTICALLY, DECLARE BLOCKERS",
+  "kind": "core"
+ },
+ {
+  "slug": "create-verification-skill",
+  "file": "create-verification-skill.svg",
+  "title": "create-verification-skill",
+  "kicker": "STEP 03 · PROVE IT WORKS BEFORE YOU BUILD IT",
+  "kind": "core"
+ },
+ {
+  "slug": "tdd",
+  "file": "tdd.svg",
+  "title": "tdd",
+  "kicker": "STEP 03 · RED → GREEN → REFACTOR",
+  "kind": "core"
+ },
+ {
+  "slug": "handoff",
+  "file": "handoff.svg",
+  "title": "handoff",
+  "kicker": "STEP 04 · PASS THE BATON CLEANLY",
+  "kind": "core"
+ },
+ {
+  "slug": "bro",
+  "file": "bro.svg",
+  "title": "bro",
+  "kicker": "STEP 04 · SAY IT LIKE A HUMAN",
+  "kind": "core"
+ },
+ {
+  "slug": "correct",
+  "file": "correct.svg",
+  "title": "correct",
+  "kicker": "STEP 05 · MAKE THE MISTAKE IMPOSSIBLE",
+  "kind": "core"
+ },
+ {
+  "slug": "no-prose",
+  "file": "no-prose.svg",
+  "title": "no-prose",
+  "kicker": "STEP 05 · ENFORCE IT, DON'T NARRATE IT",
+  "kind": "core"
+ },
+ {
+  "slug": "retro",
+  "file": "retro.svg",
+  "title": "retro",
+  "kicker": "STEP 05 · UPGRADE THE ENVIRONMENT",
+  "kind": "core"
+ },
+ {
+  "slug": "improve-codebase-architecture",
+  "file": "improve-codebase-architecture.svg",
+  "title": "architecture",
+  "kicker": "STEP 05 · DEEPEN THE MODULES",
+  "kind": "core"
+ },
+ {
+  "slug": "frontend-design",
+  "file": "frontend-design.svg",
+  "title": "Frontend Design",
+  "kicker": "DISTINCTIVE INTERFACES · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "taste-skill",
+  "file": "taste-skill.svg",
+  "title": "Taste Skill",
+  "kicker": "ANTI-SLOP DESIGN TASTE · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "ui-ux-pro-max",
+  "file": "ui-ux-pro-max.svg",
+  "title": "UI/UX Pro Max",
+  "kicker": "DESIGN INTELLIGENCE · L1",
+  "kind": "pick"
+ },
+ {
+  "slug": "remotion-best-practices",
+  "file": "remotion-best-practices.svg",
+  "title": "Remotion Best Practices",
+  "kicker": "REACT VIDEO PIPELINES · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "hyperframes",
+  "file": "hyperframes.svg",
+  "title": "HyperFrames",
+  "kicker": "HTML → MOTION · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "figma",
+  "file": "figma.svg",
+  "title": "Figma",
+  "kicker": "DESIGN CONTEXT → CODE · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "shadcn",
+  "file": "shadcn.svg",
+  "title": "shadcn/ui",
+  "kicker": "COMPOSABLE PRIMITIVES · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "canvas-design",
+  "file": "canvas-design.svg",
+  "title": "Canvas Design",
+  "kicker": "POSTERS & PRINT ART · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "algorithmic-art",
+  "file": "algorithmic-art.svg",
+  "title": "Algorithmic Art",
+  "kicker": "SEEDED GENERATIVE SYSTEMS · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "theme-factory",
+  "file": "theme-factory.svg",
+  "title": "Theme Factory",
+  "kicker": "COHESIVE VISUAL THEMES · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "brand-guidelines",
+  "file": "brand-guidelines.svg",
+  "title": "Brand Guidelines",
+  "kicker": "IDENTITY SYSTEMS · L1",
+  "kind": "pick"
+ },
+ {
+  "slug": "emil-design-eng",
+  "file": "emil-design-eng.svg",
+  "title": "Emil Design Engineering",
+  "kicker": "MICRO-INTERACTION CRAFT · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "impeccable",
+  "file": "impeccable.svg",
+  "title": "Impeccable",
+  "kicker": "POLISH UNTIL IT FEELS RIGHT · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "animate",
+  "file": "animate.svg",
+  "title": "Animate",
+  "kicker": "MOTION DECISION ORDER · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "web-design-guidelines",
+  "file": "web-design-guidelines.svg",
+  "title": "Web Design Guidelines",
+  "kicker": "UI REVIEW CHECKLIST · L1",
+  "kind": "pick"
+ },
+ {
+  "slug": "web-artifacts-builder",
+  "file": "web-artifacts-builder.svg",
+  "title": "Web Artifacts Builder",
+  "kicker": "MULTI-COMPONENT APPS · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "vercel-react-best-practices",
+  "file": "vercel-react-best-practices.svg",
+  "title": "React Best Practices",
+  "kicker": "70 PERFORMANCE RULES · L1",
+  "kind": "pick"
+ },
+ {
+  "slug": "agent-browser",
+  "file": "agent-browser.svg",
+  "title": "Agent Browser",
+  "kicker": "PERSISTENT BROWSER SESSIONS · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "skill-creator",
+  "file": "skill-creator.svg",
+  "title": "Skill Creator",
+  "kicker": "EVALUATE & ITERATE SKILLS · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "mcp-builder",
+  "file": "mcp-builder.svg",
+  "title": "MCP Builder",
+  "kicker": "TOOLS FOR AGENTS · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "find-skills",
+  "file": "find-skills.svg",
+  "title": "Find Skills",
+  "kicker": "SKILL DISCOVERY CLI · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "claude-seo",
+  "file": "claude-seo.svg",
+  "title": "Claude SEO",
+  "kicker": "GROWTH ENGINE · L4",
+  "kind": "pick"
+ },
+ {
+  "slug": "copywriting",
+  "file": "copywriting.svg",
+  "title": "Copywriting",
+  "kicker": "WORDS THAT CONVERT · L2",
+  "kind": "pick"
+ },
+ {
+  "slug": "deep-research",
+  "file": "deep-research.svg",
+  "title": "Deep Research",
+  "kicker": "SOURCE-TRACED REPORTS · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "docx",
+  "file": "docx.svg",
+  "title": "DOCX",
+  "kicker": "WORD DOCUMENTS, EDITED · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "pptx",
+  "file": "pptx.svg",
+  "title": "PPTX",
+  "kicker": "SLIDES & STORY · L3",
+  "kind": "pick"
+ },
+ {
+  "slug": "ask-matt",
+  "file": "ask-matt.svg",
+  "title": "ask-matt",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "code-review",
+  "file": "code-review.svg",
+  "title": "code-review",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "codebase-design",
+  "file": "codebase-design.svg",
+  "title": "codebase-design",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "diagnosing-bugs",
+  "file": "diagnosing-bugs.svg",
+  "title": "diagnosing-bugs",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "domain-modeling",
+  "file": "domain-modeling.svg",
+  "title": "domain-modeling",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "grill-with-docs",
+  "file": "grill-with-docs.svg",
+  "title": "grill-with-docs",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "implement",
+  "file": "implement.svg",
+  "title": "implement",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "implement-spec",
+  "file": "implement-spec.svg",
+  "title": "implement-spec",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "pr",
+  "file": "pr.svg",
+  "title": "pr",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "prototype",
+  "file": "prototype.svg",
+  "title": "prototype",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "research",
+  "file": "research.svg",
+  "title": "research",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "setup-matt-pocock-skills",
+  "file": "setup-matt-pocock-skills.svg",
+  "title": "setup-matt-pocock-skills",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "triage",
+  "file": "triage.svg",
+  "title": "triage",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "wayfinder",
+  "file": "wayfinder.svg",
+  "title": "wayfinder",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "wizard",
+  "file": "wizard.svg",
+  "title": "wizard",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "claude-handoff",
+  "file": "claude-handoff.svg",
+  "title": "claude-handoff",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "ea",
+  "file": "ea.svg",
+  "title": "ea",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "loop-me",
+  "file": "loop-me.svg",
+  "title": "loop-me",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "perfect-docs",
+  "file": "perfect-docs.svg",
+  "title": "perfect-docs",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "setup-ts-deep-modules",
+  "file": "setup-ts-deep-modules.svg",
+  "title": "setup-ts-deep-modules",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "software-factory",
+  "file": "software-factory.svg",
+  "title": "software-factory",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "writing-beats",
+  "file": "writing-beats.svg",
+  "title": "writing-beats",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "writing-fragments",
+  "file": "writing-fragments.svg",
+  "title": "writing-fragments",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "writing-shape",
+  "file": "writing-shape.svg",
+  "title": "writing-shape",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "git-guardrails-claude-code",
+  "file": "git-guardrails-claude-code.svg",
+  "title": "git-guardrails-claude-code",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "migrate-to-shoehorn",
+  "file": "migrate-to-shoehorn.svg",
+  "title": "migrate-to-shoehorn",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "scaffold-exercises",
+  "file": "scaffold-exercises.svg",
+  "title": "scaffold-exercises",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "teach",
+  "file": "teach.svg",
+  "title": "teach",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "to-questionnaire",
+  "file": "to-questionnaire.svg",
+  "title": "to-questionnaire",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "wait-what",
+  "file": "wait-what.svg",
+  "title": "wait-what",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "writing-for-agents",
+  "file": "writing-for-agents.svg",
+  "title": "writing-for-agents",
+  "kicker": "MATT POCOCK / SKILLS",
+  "kind": "extra"
+ },
+ {
+  "slug": "architect",
+  "file": "architect.svg",
+  "title": "architect",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "arena",
+  "file": "arena.svg",
+  "title": "arena",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "automate-me",
+  "file": "automate-me.svg",
+  "title": "automate-me",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "benchmark-checklist",
+  "file": "benchmark-checklist.svg",
+  "title": "benchmark-checklist",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "blast-radius",
+  "file": "blast-radius.svg",
+  "title": "blast-radius",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "create-formal-verification-skill",
+  "file": "create-formal-verification-skill.svg",
+  "title": "create-formal-verification-skill",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "figure-it-out",
+  "file": "figure-it-out.svg",
+  "title": "figure-it-out",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "how",
+  "file": "how.svg",
+  "title": "how",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "interrogate",
+  "file": "interrogate.svg",
+  "title": "interrogate",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "ketchup",
+  "file": "ketchup.svg",
+  "title": "ketchup",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "ketchup-video",
+  "file": "ketchup-video.svg",
+  "title": "ketchup-video",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "maintain-formal-verification-skill",
+  "file": "maintain-formal-verification-skill.svg",
+  "title": "maintain-formal-verification-skill",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "maintain-verification-skill",
+  "file": "maintain-verification-skill.svg",
+  "title": "maintain-verification-skill",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "make-bot-ui",
+  "file": "make-bot-ui.svg",
+  "title": "make-bot-ui",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "no-comments",
+  "file": "no-comments.svg",
+  "title": "no-comments",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "poteto-help",
+  "file": "poteto-help.svg",
+  "title": "poteto-help",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "poteto-mode",
+  "file": "poteto-mode.svg",
+  "title": "poteto-mode",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-attack-the-premise",
+  "file": "principle-attack-the-premise.svg",
+  "title": "principle-attack-the-premise",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-boundary-discipline",
+  "file": "principle-boundary-discipline.svg",
+  "title": "principle-boundary-discipline",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-build-the-lever",
+  "file": "principle-build-the-lever.svg",
+  "title": "principle-build-the-lever",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-encode-lessons-in-structure",
+  "file": "principle-encode-lessons-in-structure.svg",
+  "title": "principle-encode-lessons-in-structure",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-exhaust-the-design-space",
+  "file": "principle-exhaust-the-design-space.svg",
+  "title": "principle-exhaust-the-design-space",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-experience-first",
+  "file": "principle-experience-first.svg",
+  "title": "principle-experience-first",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-explain-the-number",
+  "file": "principle-explain-the-number.svg",
+  "title": "principle-explain-the-number",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-fix-root-causes",
+  "file": "principle-fix-root-causes.svg",
+  "title": "principle-fix-root-causes",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-foundational-thinking",
+  "file": "principle-foundational-thinking.svg",
+  "title": "principle-foundational-thinking",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-guard-the-context-window",
+  "file": "principle-guard-the-context-window.svg",
+  "title": "principle-guard-the-context-window",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-laziness-protocol",
+  "file": "principle-laziness-protocol.svg",
+  "title": "principle-laziness-protocol",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-make-operations-idempotent",
+  "file": "principle-make-operations-idempotent.svg",
+  "title": "principle-make-operations-idempotent",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-migrate-callers-then-delete-legacy-apis",
+  "file": "principle-migrate-callers-then-delete-legacy-apis.svg",
+  "title": "principle-migrate-callers-then-delete-legacy-apis",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-minimize-reader-load",
+  "file": "principle-minimize-reader-load.svg",
+  "title": "principle-minimize-reader-load",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-model-the-domain",
+  "file": "principle-model-the-domain.svg",
+  "title": "principle-model-the-domain",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-never-block-on-the-human",
+  "file": "principle-never-block-on-the-human.svg",
+  "title": "principle-never-block-on-the-human",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-outcome-oriented-execution",
+  "file": "principle-outcome-oriented-execution.svg",
+  "title": "principle-outcome-oriented-execution",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-prove-it-works",
+  "file": "principle-prove-it-works.svg",
+  "title": "principle-prove-it-works",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-redesign-from-first-principles",
+  "file": "principle-redesign-from-first-principles.svg",
+  "title": "principle-redesign-from-first-principles",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-separate-before-serializing-shared-state",
+  "file": "principle-separate-before-serializing-shared-state.svg",
+  "title": "principle-separate-before-serializing-shared-state",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-sequence-verifiable-units",
+  "file": "principle-sequence-verifiable-units.svg",
+  "title": "principle-sequence-verifiable-units",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-subtract-before-you-add",
+  "file": "principle-subtract-before-you-add.svg",
+  "title": "principle-subtract-before-you-add",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-test-behavior-not-implementation",
+  "file": "principle-test-behavior-not-implementation.svg",
+  "title": "principle-test-behavior-not-implementation",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "principle-type-system-discipline",
+  "file": "principle-type-system-discipline.svg",
+  "title": "principle-type-system-discipline",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "recall",
+  "file": "recall.svg",
+  "title": "recall",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "reflect",
+  "file": "reflect.svg",
+  "title": "reflect",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "setup-pstack",
+  "file": "setup-pstack.svg",
+  "title": "setup-pstack",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "show-me-your-work",
+  "file": "show-me-your-work.svg",
+  "title": "show-me-your-work",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "statechart",
+  "file": "statechart.svg",
+  "title": "statechart",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "swarm",
+  "file": "swarm.svg",
+  "title": "swarm",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "technical-writing",
+  "file": "technical-writing.svg",
+  "title": "technical-writing",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "typescript-best-practices",
+  "file": "typescript-best-practices.svg",
+  "title": "typescript-best-practices",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "unslop",
+  "file": "unslop.svg",
+  "title": "unslop",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ },
+ {
+  "slug": "why",
+  "file": "why.svg",
+  "title": "why",
+  "kicker": "PSTACK / POTETO",
+  "kind": "extra"
+ }
+]
