@@ -11,7 +11,7 @@ interface Props {
   t: Copy
 }
 
-const SECTIONS = ['method', 'gallery', 'index', 'origins']
+const SECTIONS = ['method', 'index', 'gallery', 'catalog', 'origins']
 
 export function Nav({ lang, onLang, theme, t }: Props) {
   const scrolled = useScrolled(16)

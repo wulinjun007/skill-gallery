@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1 --port 5199",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4199",
-    "covers": "python3 scripts/generate_covers.py"
+    "covers": "python3 scripts/generate_covers.py && python3 scripts/generate_category_covers.py"
   },
   "dependencies": {
     "@fontsource-variable/roboto": "^5.2.5",

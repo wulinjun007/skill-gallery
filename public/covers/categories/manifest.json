@@ -1,0 +1,86 @@
+[
+ {
+  "key": "design",
+  "label": "Design & Creative",
+  "count": 2310,
+  "file": "design.svg"
+ },
+ {
+  "key": "web",
+  "label": "Web & Frontend",
+  "count": 529,
+  "file": "web.svg"
+ },
+ {
+  "key": "code",
+  "label": "Code & Dev Tools",
+  "count": 2510,
+  "file": "code.svg"
+ },
+ {
+  "key": "ai",
+  "label": "AI & Agents",
+  "count": 2031,
+  "file": "ai.svg"
+ },
+ {
+  "key": "automation",
+  "label": "Automation & Productivity",
+  "count": 2849,
+  "file": "automation.svg"
+ },
+ {
+  "key": "content",
+  "label": "Content & Marketing",
+  "count": 996,
+  "file": "content.svg"
+ },
+ {
+  "key": "docs",
+  "label": "Docs & Office",
+  "count": 823,
+  "file": "docs.svg"
+ },
+ {
+  "key": "data",
+  "label": "Data & Analytics",
+  "count": 876,
+  "file": "data.svg"
+ },
+ {
+  "key": "research",
+  "label": "Research & Learning",
+  "count": 1061,
+  "file": "research.svg"
+ },
+ {
+  "key": "security",
+  "label": "Security & Testing",
+  "count": 1032,
+  "file": "security.svg"
+ },
+ {
+  "key": "devops",
+  "label": "DevOps & Cloud",
+  "count": 993,
+  "file": "devops.svg"
+ },
+ {
+  "key": "mobile",
+  "label": "Mobile & Desktop",
+  "count": 337,
+  "file": "mobile.svg"
+ },
+ {
+  "key": "business",
+  "label": "Business & Finance",
+  "count": 724,
+  "file": "business.svg"
+ },
+ {
+  "key": "life",
+  "label": "Lifestyle & Fun",
+  "count": 664,
+  "file": "life.svg"
+ }
+]

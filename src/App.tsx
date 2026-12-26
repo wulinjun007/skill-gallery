@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Catalog } from './components/Catalog'
 import { Chrome } from './components/Chrome'
 import { Footer } from './components/Footer'
 import { Gallery } from './components/Gallery'
@@ -35,8 +36,9 @@ export default function App() {
         <Hero lang={lang} theme={theme} t={t} onOpen={setOpenSlug} />
         <Method lang={lang} t={t} onOpen={setOpenSlug} />
         <Spotlight lang={lang} t={t} onOpen={setOpenSlug} />
-        <Gallery lang={lang} t={t} onOpen={setOpenSlug} />
         <RepoIndex lang={lang} t={t} onOpen={setOpenSlug} />
+        <Gallery lang={lang} t={t} onOpen={setOpenSlug} />
+        <Catalog lang={lang} t={t} />
         <Origins lang={lang} t={t} />
       </main>
       <Footer lang={lang} t={t} />

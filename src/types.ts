@@ -31,6 +31,7 @@ export interface SkillItem {
   step?: 1 | 2 | 3 | 4 | 5
   principles?: number[]
   tags: string[]
+  tagsEn?: string[]
   cover: string
   core?: boolean
   featured?: boolean

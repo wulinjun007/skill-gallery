@@ -15,21 +15,11 @@ interface Props {
 }
 
 const PAGE = 12
+type SourceKey = 'all' | 'method' | 'atlas'
 
 function matches(s: SkillItem, q: string): boolean {
   if (!q) return true
-  const hay = [
-    s.slug,
-    s.title.zh,
-    s.title.en,
-    s.desc.zh,
-    s.desc.en,
-    s.kicker.zh,
-    s.kicker.en,
-    s.author,
-    s.repo,
-    ...s.tags,
-  ]
+  const hay = [s.slug, s.title.zh, s.title.en, s.desc.zh, s.desc.en, s.kicker.zh, s.kicker.en, s.author, s.repo, ...s.tags, ...(s.tagsEn || [])]
     .join(' ')
     .toLowerCase()
   return q
@@ -40,44 +30,91 @@ function matches(s: SkillItem, q: string): boolean {
 }
 
 export function Gallery({ lang, t, onOpen }: Props) {
+  const [source, setSource] = useState<SourceKey>('all')
   const [col, setCol] = useState<'all' | Collection>('all')
   const [level, setLevel] = useState<'all' | number>('all')
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(PAGE)
 
+  const sourceCounts = useMemo(
+    () => ({
+      all: GALLERY.length,
+      method: GALLERY.filter((s) => s.core).length,
+      atlas: GALLERY.filter((s) => !s.core).length,
+    }),
+    [],
+  )
+
+  const sourceItems = useMemo(
+    () => GALLERY.filter((s) => (source === 'all' ? true : source === 'method' ? s.core : !s.core)),
+    [source],
+  )
+
   const counts = useMemo(() => {
-    const map: Record<string, number> = { all: GALLERY.length }
-    for (const s of GALLERY) map[s.collection] = (map[s.collection] || 0) + 1
+    const map: Record<string, number> = { all: sourceItems.length }
+    for (const s of sourceItems) map[s.collection] = (map[s.collection] || 0) + 1
     return map
-  }, [])
+  }, [sourceItems])
 
   const filtered = useMemo(() => {
-    return GALLERY.filter((s) => {
+    return sourceItems.filter((s) => {
       if (col !== 'all' && s.collection !== col) return false
       if (level !== 'all' && s.level !== level) return false
       return matches(s, query)
     })
-  }, [col, level, query])
+  }, [sourceItems, col, level, query])
 
   const shown = filtered.slice(0, limit)
   const remaining = filtered.length - shown.length
-  const hasFilter = col !== 'all' || level !== 'all' || query.trim() !== ''
+  const hasFilter = source !== 'all' || col !== 'all' || level !== 'all' || query.trim() !== ''
 
   const reset = () => {
+    setSource('all')
     setCol('all')
     setLevel('all')
     setQuery('')
     setLimit(PAGE)
   }
 
+  const pickSource = (next: SourceKey) => {
+    setSource(next)
+    setCol('all')
+    setLimit(PAGE)
+  }
+
+  const sources: { key: SourceKey; label: string; n: number }[] = [
+    { key: 'all', label: t.gallery.sourceAll, n: sourceCounts.all },
+    { key: 'method', label: t.gallery.sourceMethod, n: sourceCounts.method },
+    { key: 'atlas', label: t.gallery.sourceAtlas, n: sourceCounts.atlas },
+  ]
+
   return (
     <section className="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div className="container">
         <SectionHead eyebrow={t.gallery.eyebrow} titleA={t.gallery.titleA} titleB={t.gallery.titleB} desc={t.gallery.desc} id="gallery-title" />
 
+        <div className="gallery__source" data-reveal>
+          <span className="gallery__source-label mono">{t.gallery.sourceLabel}</span>
+          <div className="repo-tabs gallery__source-tabs" role="tablist" aria-label={t.gallery.sourceLabel}>
+            {sources.map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                role="tab"
+                aria-selected={source === item.key}
+                className={cx('repo-tab', source === item.key && 'is-active')}
+                onClick={() => pickSource(item.key)}
+              >
+                <span>{item.label}</span>
+                <em className="mono">{item.n}</em>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="gallery__toolbar" data-reveal>
           <div className="filter-chips" role="tablist" aria-label={t.gallery.eyebrow}>
-            {COLLECTIONS.map((c) => {
+            {COLLECTIONS.filter((c) => c.key === 'all' || (counts[c.key] || 0) > 0).map((c) => {
               const active = col === c.key
               return (
                 <button

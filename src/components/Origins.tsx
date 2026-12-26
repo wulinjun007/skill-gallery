@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import type { Copy } from '../i18n'
 import { ALL_SKILLS, ORIGINS, pickText } from '../data/gallery'
+import { scrollToId } from '../lib'
 import type { Lang } from '../types'
 import { SectionHead } from './SectionHead'
 
@@ -141,6 +142,18 @@ export function Origins({ lang, t }: Props) {
               <PlayOrbit />
             </div>
           </a>
+        </div>
+
+        <div className="origins__atlas" data-reveal>
+          <div className="origins__atlas-copy">
+            <span className="origin-card__repo mono">SKILLATLAS · 24 SOURCES · 17,735 SKILLS</span>
+            <h3>{t.origins.atlasTitle}</h3>
+            <p>{t.origins.atlasDesc}</p>
+          </div>
+          <button type="button" className="btn btn--ghost btn--capsule" onClick={() => scrollToId('catalog')}>
+            <span>{t.origins.atlasCta}</span>
+            <ArrowUpRight size={15} className="btn__arrow" />
+          </button>
         </div>
       </div>
     </section>

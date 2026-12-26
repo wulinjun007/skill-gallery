@@ -16,7 +16,7 @@ function Stat({ value, label, active }: { value: number; label: string; active: 
   const n = useCountUp(value, active, 1500)
   return (
     <div className="hero-stat">
-      <span className="hero-stat__num">{n}</span>
+      <span className="hero-stat__num">{n.toLocaleString('en-US')}</span>
       <span className="hero-stat__label">{label}</span>
     </div>
   )

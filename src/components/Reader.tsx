@@ -126,6 +126,7 @@ export function Reader({ slug, lang, t, onOpen }: Props) {
   const collection = collectionLabel(skill, lang)
   const originName = pickText(ORIGINS[skill.origin]?.name ?? { zh: skill.author, en: skill.author }, lang)
   const shareUrl = `${window.location.origin}${window.location.pathname}#/skill/${skill.slug}`
+  const tags = lang === 'en' && skill.tagsEn?.length ? skill.tagsEn : skill.tags
 
   const onSheetScroll = () => {
     const el = sheetRef.current
@@ -176,7 +177,7 @@ export function Reader({ slug, lang, t, onOpen }: Props) {
               <span className="reader__kind mono">{kind}</span>
               <span className="reader__step mono">{kicker}</span>
             </div>
-            <h1 id="reader-title" className={cx('reader__title', skill.isExtra && 'reader__title--mono')}>
+            <h1 id="reader-title" className="reader__title">
               {title}
             </h1>
             <p className="reader__lead">{desc}</p>
@@ -200,7 +201,7 @@ export function Reader({ slug, lang, t, onOpen }: Props) {
 
           <div className="reader__chips">
             {skill.isExtra ? (
-              <span className="reader__chip reader__chip--plain mono">REPO · {skill.origin === 'matt' ? 'mattpocock/skills' : 'pstack'}</span>
+              <span className="reader__chip reader__chip--plain mono">/{skill.slug}</span>
             ) : (
               lv && skill.level && (
                 <span className="reader__chip" style={{ '--lv': lv.color } as CSSProperties}>
@@ -308,7 +309,7 @@ export function Reader({ slug, lang, t, onOpen }: Props) {
                 <div>
                   <dt>{t.reader.tags}</dt>
                   <dd className="reader__meta-tags">
-                    {skill.tags.map((tag) => (
+                    {tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </dd>

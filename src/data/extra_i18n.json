@@ -1,0 +1,2296 @@
+{
+ "ask-matt": {
+  "titleZh": "该用哪个技能？",
+  "titleEn": "Ask Matt",
+  "descZh": "不知道当前情况该用哪个技能或流程时，让它帮你路由到最合适的那个。",
+  "descEn": "A router over the repository’s skills: describe your situation and it points you to the right skill or flow.",
+  "whyZh": "30 多个技能很难全部记住，而且不同入口会汇入同一条主流程。ask-matt 帮你判断现在处在哪一步、下一步该调用什么。",
+  "whyEn": "Nobody remembers every skill, and several on-ramps merge into one main flow. Use this to locate where you are and what to run next.",
+  "pointsZh": [
+   "区分主流程（idea → ship）、入口、代码库维护、底层词汇与独立技能",
+   "先读对应 SKILL.md 再说明技能作用或建议跳过某步",
+   "给出当前情况下最合适的下一步"
+  ],
+  "pointsEn": [
+   "Separates the main flow (idea → ship), on-ramps, codebase health, vocabulary layers and standalone skills",
+   "Reads the target SKILL.md before describing a skill or suggesting a step can be skipped",
+   "Recommends the most fitting next step for your situation"
+  ],
+  "tagsZh": [
+   "技能导航",
+   "流程选择"
+  ],
+  "tagsEn": [
+   "Router",
+   "Orientation"
+  ]
+ },
+ "code-review": {
+  "titleZh": "双轴代码审查",
+  "titleEn": "Code Review",
+  "descZh": "从指定基点（commit、分支、tag 或 merge-base）起审查改动，同时检查「编码规范」与「是否忠于 Spec」两条轴。",
+  "descEn": "Reviews changes since a fixed point along two axes — Standards (repo conventions) and Spec (the originating ask) — in parallel sub-agents.",
+  "whyZh": "一个改动可能符合规范却偏离需求，或实现正确却违反仓库约定。两条轴各自独立审查，避免先入为主地互相影响。",
+  "whyEn": "A change can pass one axis and fail the other: clean code that misses the spec, or the right feature built the wrong way. Parallel reviewers keep each judgement independent.",
+  "pointsZh": [
+   "Standards 轴对照仓库文档化的编码规范",
+   "Spec 轴对照原始 issue / spec 核对需求",
+   "两个子代理在全新上下文中并行运行，最后并排汇总发现"
+  ],
+  "pointsEn": [
+   "Standards sub-agent checks the repo’s documented coding standards",
+   "Spec sub-agent verifies fidelity to the originating issue or spec",
+   "Both run in fresh parallel contexts and the skill reports findings side by side"
+  ],
+  "tagsZh": [
+   "代码审查",
+   "规范",
+   "Spec"
+  ],
+  "tagsEn": [
+   "Review",
+   "Standards",
+   "Spec"
+  ]
+ },
+ "codebase-design": {
+  "titleZh": "深模块设计词汇",
+  "titleEn": "Codebase Design",
+  "descZh": "设计深模块时的共享词汇与方法：用少量接口封装大量行为，放在干净的接缝上，并通过接口测试。",
+  "descEn": "A shared vocabulary and principles for designing deep modules: a lot of behaviour behind a small interface, at a clean seam.",
+  "whyZh": "当你需要设计或改进模块接口、寻找「深化」机会、决定接缝位置，或让代码更可测试、更易被 AI 导航时使用。",
+  "whyEn": "Use when shaping a module interface, finding deepening opportunities, placing seams, or making code easier to test and for agents to navigate.",
+  "pointsZh": [
+   "统一使用 Module、Interface、Seam、Depth、Adapter 等术语",
+   "深度是接口的属性，而不是实现行数与接口行数的比例",
+   "好的接口让调用方负担最小、让测试自然、让维护局部化"
+  ],
+  "pointsEn": [
+   "Uses exact terms: module, interface, seam, adapter, depth, locality",
+   "Depth is a property of the interface, not a line-count ratio",
+   "Good interfaces minimize caller knowledge and make testing natural"
+  ],
+  "tagsZh": [
+   "架构",
+   "深模块",
+   "可测试性"
+  ],
+  "tagsEn": [
+   "Architecture",
+   "Deep modules",
+   "Testability"
+  ]
+ },
+ "diagnosing-bugs": {
+  "titleZh": "疑难 Bug 诊断循环",
+  "titleEn": "Diagnosing Bugs",
+  "descZh": "针对疑难 Bug 与性能回退的诊断闭环：先造反馈回路，再复现、假设、测量、修复并补回归测试。",
+  "descEn": "A diagnosis loop for hard bugs and performance regressions: build a tight feedback loop, reproduce, hypothesise, instrument, fix.",
+  "whyZh": "当 Bug 难以复现、AI 反复猜修，或性能悄悄回退时，用固定阶段代替拍脑袋改代码。",
+  "whyEn": "Use for hard-to-reproduce bugs, repeated guess-fixes or silent performance regressions. Phases stop you from patching by intuition.",
+  "pointsZh": [
+   "Phase 1 先建立一个会因这个 Bug 变红的紧致反馈回路",
+   "一次只改一个变量：先列 3–5 个排序假设，再逐项验证",
+   "先写回归测试再修复；展示命令与输出前先脱敏密钥"
+  ],
+  "pointsEn": [
+   "Phase 1 builds a tight pass/fail loop that goes red on this exact bug",
+   "Change one variable at a time after ranking 3–5 hypotheses",
+   "Write the regression test before the fix; redact secrets from all captured output"
+  ],
+  "tagsZh": [
+   "Debug",
+   "反馈回路",
+   "性能"
+  ],
+  "tagsEn": [
+   "Debugging",
+   "Feedback loop",
+   "Performance"
+  ]
+ },
+ "domain-modeling": {
+  "titleZh": "领域建模",
+  "titleEn": "Domain Modeling",
+  "descZh": "在设计过程中主动打磨项目的领域模型：挑战术语、构造边界场景，并即时写下 GLOSSARY.md 与 ADR。",
+  "descEn": "Actively builds and sharpens a project’s domain model: challenge terms, invent edge cases, and write GLOSSARY.md and ADRs as decisions crystallise.",
+  "whyZh": "当术语和代码里的概念开始漂移、需要统一语言或记录关键设计决策时使用。",
+  "whyEn": "Use when terminology starts drifting from the code, when a shared language is needed, or when an important design decision should be recorded.",
+  "pointsZh": [
+   "发现用户用词与现有术语表冲突时立刻指出",
+   "把边界场景和决策沉淀进术语表与 ADR",
+   "区分「读取术语」与「修改模型」两种职责"
+  ],
+  "pointsEn": [
+   "Calls out terminology conflicts with GLOSSARY.md immediately",
+   "Records edge cases and decisions in the glossary and ADRs",
+   "Distinguishes merely reading the vocabulary from actively changing the model"
+  ],
+  "tagsZh": [
+   "DDD",
+   "术语表",
+   "ADR"
+  ],
+  "tagsEn": [
+   "DDD",
+   "Glossary",
+   "ADR"
+  ]
+ },
+ "grill-with-docs": {
+  "titleZh": "追问并沉淀文档",
+  "titleEn": "Grill with Docs",
+  "descZh": "一边毫不留情地追问打磨方案，一边同步产出 ADR 与术语表。",
+  "descEn": "A relentless interview that sharpens a plan or design while producing ADRs and glossary entries along the way.",
+  "whyZh": "想在把需求问清楚的同时，把关键决策和术语当场落盘时使用；它是 grilling 与 domain-modeling 的组合入口。",
+  "whyEn": "Use when you want the grilling interview and written decision records in one pass — it composes grilling with domain-modeling.",
+  "pointsZh": [
+   "同时调用 grilling 与 domain-modeling 两个技能",
+   "每轮追问都附推荐答案，直到没有悬而未决的问题",
+   "决策与术语随讨论即时写入文档"
+  ],
+  "pointsEn": [
+   "Invokes both the grilling and domain-modeling skills",
+   "Every round of questions carries a recommended answer until nothing is unresolved",
+   "Writes decisions and terms to docs while the discussion happens"
+  ],
+  "tagsZh": [
+   "追问",
+   "ADR",
+   "术语表"
+  ],
+  "tagsEn": [
+   "Grilling",
+   "ADR",
+   "Glossary"
+  ]
+ },
+ "implement": {
+  "titleZh": "按 Spec / Ticket 实施",
+  "titleEn": "Implement",
+  "descZh": "根据 spec 或一组 ticket 实施工作；能取到 ticket 时，先读取标题与关联 spec 再动手。",
+  "descEn": "Implements a piece of work from a spec or a set of tickets, fetching and restating the ticket before starting.",
+  "whyZh": "当需求已经写成 ticket 或 spec，需要稳定、按约定接缝执行并持续验证时使用。",
+  "whyEn": "Use when the work is already described by a spec or tickets and you want disciplined execution with verification along the way.",
+  "pointsZh": [
+   "ticket 引用有歧义时先追问",
+   "在约定接缝处调用 TDD 技能",
+   "频繁跑类型检查与单个测试文件，结束时跑全量测试"
+  ],
+  "pointsEn": [
+   "Asks when a ticket reference is ambiguous",
+   "Calls the TDD skill at pre-agreed seams",
+   "Runs type checks and single test files often, and the full suite once at the end"
+  ],
+  "tagsZh": [
+   "实施",
+   "TDD",
+   "Ticket"
+  ],
+  "tagsEn": [
+   "Implementation",
+   "TDD",
+   "Tickets"
+  ]
+ },
+ "implement-spec": {
+  "titleZh": "端到端落地 Spec",
+  "titleEn": "Implement Spec",
+  "descZh": "把 /to-spec 与 /to-tickets 的产物在代码中完整实现，所有 ticket 落到同一条集成分支。",
+  "descEn": "Implements the full result of /to-spec and /to-tickets in code, resolving every ticket on a single integration branch.",
+  "whyZh": "当 spec 与 tickets 已就绪，需要把整个需求端到端交付而不是只做其中一张票时使用。",
+  "whyEn": "Use when the spec and tickets already exist and you want the whole feature delivered end to end, not just one ticket.",
+  "pointsZh": [
+   "ticket 描述的是任务图，而不是按顺序执行的步骤清单",
+   "逐张读取并解决 ticket，直至全部关闭",
+   "所有工作汇聚到一条集成分支上验证"
+  ],
+  "pointsEn": [
+   "Treats tickets as a task graph, not a linear step list",
+   "Resolves each ticket the way the issue tracker closes work",
+   "Lands the entire spec on one integration branch"
+  ],
+  "tagsZh": [
+   "Spec",
+   "集成",
+   "任务图"
+  ],
+  "tagsEn": [
+   "Spec",
+   "Integration",
+   "Task graph"
+  ]
+ },
+ "pr": {
+  "titleZh": "写 PR 描述",
+  "titleEn": "PR Description",
+  "descZh": "按固定模板撰写简洁的 PR 正文，跳过寒暄并沿用项目的领域术语。",
+  "descEn": "Writes a concise pull-request body from a fixed template, skipping preambles and using the project’s domain language.",
+  "whyZh": "提交 PR 前需要一份让 reviewer 快速看懂改了什么、为什么改的说明时使用。",
+  "whyEn": "Use when opening a PR and you want a clear, reviewer-friendly description without filler.",
+  "pointsZh": [
+   "跳过开场白，正文尽量简短",
+   "使用 GLOSSARY.md 里的统一语言",
+   "按模板分节说明改动与理由"
+  ],
+  "pointsEn": [
+   "Skips preambles and keeps prose brief",
+   "Uses the shared language from GLOSSARY.md",
+   "Follows the template sections for changes and rationale"
+  ],
+  "tagsZh": [
+   "PR",
+   "写作",
+   "协作"
+  ],
+  "tagsEn": [
+   "Pull request",
+   "Writing",
+   "Collaboration"
+  ]
+ },
+ "prototype": {
+  "titleZh": "一次性原型",
+  "titleEn": "Prototype",
+  "descZh": "构建故意可丢弃的原型来回答具体设计问题：状态模型是否顺手，或界面应该长什么样。",
+  "descEn": "Builds throwaway code to answer a design question — sanity-check a state model or explore what a UI should feel like.",
+  "whyZh": "在正式写代码前，用最低成本验证某个交互或逻辑「感觉对不对」时使用。",
+  "whyEn": "Use before committing to production code to check whether a state model or interface feels right.",
+  "pointsZh": [
+   "先明确这次原型要回答的唯一问题",
+   "从第一天就标记为 throwaway，并放在实际使用点附近",
+   "只带走结论，不把原型代码带进正式实现"
+  ],
+  "pointsEn": [
+   "Names the single question the prototype answers",
+   "Marks the code throwaway from day one and keeps it near where it will really be used",
+   "Keeps the learning and throws the prototype away"
+  ],
+  "tagsZh": [
+   "原型",
+   "设计验证",
+   "一次性"
+  ],
+  "tagsEn": [
+   "Prototype",
+   "Design check",
+   "Throwaway"
+  ]
+ },
+ "research": {
+  "titleZh": "一手资料调研",
+  "titleEn": "Research",
+  "descZh": "让后台代理对照高可信一手来源（官方文档、源码、规范、一方 API）调研问题，并把带引用的结论写成仓库 Markdown。",
+  "descEn": "Spins up a background agent to investigate a question against primary sources and capture cited findings in a Markdown file.",
+  "whyZh": "当你需要查清 API 事实、做技术调研，或把阅读工作委托出去同时继续手头任务时使用。",
+  "whyEn": "Use when docs or API facts need investigation, or when reading legwork can be delegated while you keep working.",
+  "pointsZh": [
+   "后台代理以全新上下文独立调研",
+   "每个结论都追溯到一手来源：官方文档、源码、规范或一方 API",
+   "把发现写入单个 Markdown 文件并逐条标注来源"
+  ],
+  "pointsEn": [
+   "Runs in a fresh background agent while you continue working",
+   "Traces every claim to its primary source: docs, source code, specs, first-party APIs",
+   "Writes findings to one Markdown file with a citation for each claim"
+  ],
+  "tagsZh": [
+   "调研",
+   "一手资料",
+   "引用"
+  ],
+  "tagsEn": [
+   "Research",
+   "Primary sources",
+   "Citations"
+  ]
+ },
+ "setup-matt-pocock-skills": {
+  "titleZh": "初始化工程技能配置",
+  "titleEn": "Setup Engineering Skills",
+  "descZh": "为仓库配置工程技能所依赖的基础设施：issue tracker、分诊标签词汇与领域文档布局。",
+  "descEn": "Configures a repo for the engineering skills: issue tracker, triage label vocabulary and domain doc layout.",
+  "whyZh": "第一次使用 Matt 的工程技能前运行一次，避免后续流程找不到 tracker、标签约定或术语表。",
+  "whyEn": "Run once before first use of the other engineering skills so triage, specs and domain docs have a known home.",
+  "pointsZh": [
+   "先探测仓库现状，不假设从零开始",
+   "确定 issue 存放位置（默认 GitHub，也支持本地 Markdown）",
+   "约定五个分诊角色标签以及 GLOSSARY / ADR 的路径与读取规则"
+  ],
+  "pointsEn": [
+   "Explores the repo’s current state instead of assuming a blank slate",
+   "Chooses where issues live (GitHub by default, local Markdown also supported)",
+   "Defines the five triage role labels and where GLOSSARY.md and ADRs belong"
+  ],
+  "tagsZh": [
+   "初始化",
+   "配置",
+   "Issue Tracker"
+  ],
+  "tagsEn": [
+   "Setup",
+   "Config",
+   "Issue tracker"
+  ]
+ },
+ "triage": {
+  "titleZh": "Issue / PR 分诊",
+  "titleEn": "Triage",
+  "descZh": "用一套分诊角色状态机推进 issue 与外部 PR：分类、验证、必要时追问，并写出可直接交给 Agent 的简报。",
+  "descEn": "Moves issues and external PRs through a state machine of triage roles: categorise, verify, grill if needed, and write agent-ready briefs.",
+  "whyZh": "维护者面对堆积的 issue 和外部 PR，需要快速分流、验证并形成可直接交给 Agent 的工作简报时使用。",
+  "whyEn": "Use when a maintainer needs to sort incoming issues and external PRs, verify them and turn the good ones into agent-ready briefs.",
+  "pointsZh": [
+   "五个规范分诊角色驱动状态机",
+   "外部 PR 被视作「带代码的 issue」，共用同一套角色与状态",
+   "按需调用 grilling 追问，并输出持久的 agent brief"
+  ],
+  "pointsEn": [
+   "Drives a small state machine of five canonical triage roles",
+   "Treats an external PR as an issue with attached code",
+   "Grills when needed and writes durable, agent-ready briefs"
+  ],
+  "tagsZh": [
+   "分诊",
+   "Issue",
+   "PR"
+  ],
+  "tagsEn": [
+   "Triage",
+   "Issues",
+   "PRs"
+  ]
+ },
+ "wayfinder": {
+  "titleZh": "大型工作寻路图",
+  "titleEn": "Wayfinder",
+  "descZh": "把超出单个 Agent 会话容量的大块工作，画成 issue tracker 上由决策 ticket 组成的共享地图，逐个解决直到路径清晰。",
+  "descEn": "Plans a huge chunk of work as a shared map of decision tickets on the issue tracker and resolves them until the route is clear.",
+  "whyZh": "当一个想法太大、一次会话装不下，而且从这里到终点的路还被迷雾遮住时，先寻路而不是直冲目标。",
+  "whyEn": "Use when an idea is too large for one session and the way to the destination is still in fog. Find the route before charging at the goal.",
+  "pointsZh": [
+   "地图是一张带 wayfinder:map 标签的 issue，ticket 都是它的子 issue",
+   "区分 HITL（需要人参与）与 AFK（Agent 独立完成）两类决策票",
+   "刻意保持「战争迷雾」：只画看得见的部分，终点之外明确排除"
+  ],
+  "pointsEn": [
+   "The map is one labelled issue; every decision ticket is a child issue",
+   "Each ticket is HITL (worked with a human) or AFK (agent alone)",
+   "Keeps the fog of war deliberately: only chart what is visible and exclude work beyond the destination"
+  ],
+  "tagsZh": [
+   "规划",
+   "决策票",
+   "大任务"
+  ],
+  "tagsEn": [
+   "Planning",
+   "Decision tickets",
+   "Large work"
+  ]
+ },
+ "wizard": {
+  "titleZh": "人工步骤 Bash 向导",
+  "titleEn": "Wizard",
+  "descZh": "生成交互式 bash 向导，一步步带领人类完成只有人能做的操作：打开链接、说明点哪里、收集值并写入正确位置。",
+  "descEn": "Generates an interactive bash wizard that walks a human through manual-only steps: open each URL, say what to click, capture values and store them.",
+  "whyZh": "配置基础设施、设置凭证或 CI secret、操作陌生的第三方后台，或执行一次性迁移 / 切换时使用。",
+  "whyEn": "Use for provisioning infrastructure, setting up credentials or CI secrets, navigating an unfamiliar dashboard, or running a one-off cutover.",
+  "pointsZh": [
+   "每个阶段打开 URL 并给出精确的点击与复制说明",
+   "自动捕获输入并写入 .env 或 GitHub Secrets",
+   "每个阶段都确认并显示还剩多少步；不用于 Agent 自己能完成的步骤"
+  ],
+  "pointsEn": [
+   "Opens each URL and states exactly what to click and copy",
+   "Captures values and writes them to .env or GitHub secrets",
+   "Confirms every stage and shows stages remaining; not for steps the agent can do itself"
+  ],
+  "tagsZh": [
+   "Bash",
+   "向导",
+   "配置"
+  ],
+  "tagsEn": [
+   "Bash",
+   "Wizard",
+   "Setup"
+  ]
+ },
+ "claude-handoff": {
+  "titleZh": "交接给后台 Claude",
+  "titleEn": "Claude Handoff",
+  "descZh": "把当前对话总结成交接文档，并立即启动一个全新后台代理接手工作。",
+  "descEn": "Writes a handoff summary of the current conversation and launches a fresh background agent seeded with it to continue immediately.",
+  "whyZh": "想并行推进、释放当前上下文，或让新代理立刻接续工作时使用。",
+  "whyEn": "Use to free your current context, parallelise work, or let a fresh agent pick up the task without re-explaining it.",
+  "pointsZh": [
+   "交接摘要保存到系统临时目录",
+   "通过文件内容传给后台代理，避免 shell 展开反引号或 $",
+   "新代理从当前工作目录开始执行"
+  ],
+  "pointsEn": [
+   "Saves the summary to the OS temp directory",
+   "Seeds the agent through the file so the shell does not expand backticks or $",
+   "Starts the background agent in the current working directory"
+  ],
+  "tagsZh": [
+   "交接",
+   "后台代理",
+   "Claude Code"
+  ],
+  "tagsEn": [
+   "Handoff",
+   "Background agent",
+   "Claude Code"
+  ]
+ },
+ "ea": {
+  "titleZh": "常驻执行助理",
+  "titleEn": "Executive Assistant",
+  "descZh": "把任何事交给它：它把任务委派给子代理以保持上下文清爽，并把学到的知识写进可跨会话读取的 wiki。",
+  "descEn": "An executive assistant you can hand anything to: it delegates work to subagents and remembers what it learns in a cross-session wiki.",
+  "whyZh": "想要一个长期记住偏好与项目知识、又不需要你帮忙管理上下文窗口的个人助理时使用。",
+  "whyEn": "Use when you want a long-lived assistant that remembers preferences and project knowledge without making you manage its context.",
+  "pointsZh": [
+   "每项任务交给全新上下文的后台子代理完成",
+   "知识沉淀到互链的 Markdown wiki，下一次会话可读",
+   "决策权始终留在用户手里；任务遇到摩擦后复盘改进"
+  ],
+  "pointsEn": [
+   "Hands each task to a background subagent with a fresh context window",
+   "Stores what it learns in an interlinked Markdown wiki that outlives the session",
+   "Leaves decisions with the user and asks how friction could have been avoided"
+  ],
+  "tagsZh": [
+   "助理",
+   "记忆",
+   "子代理"
+  ],
+  "tagsEn": [
+   "Assistant",
+   "Memory",
+   "Subagents"
+  ]
+ },
+ "loop-me": {
+  "titleZh": "工作流 Spec 追问",
+  "titleEn": "Loop Me",
+  "descZh": "围绕你想建立的工作流进行有状态的追问，唯一产物是可直接实现的工作流 spec。",
+  "descEn": "Runs a stateful grilling session whose only output is implementable workflow specs for the recurring loops in your life and work.",
+  "whyZh": "想把自己的重复性工作（每天、每周、每个项目）整理成清晰可执行的工作流时使用。",
+  "whyEn": "Use when you want to turn recurring patterns in your week or work into clear, buildable workflows.",
+  "pointsZh": [
+   "用「循环」视角审视你的日常与重复性活动",
+   "每个工作流单独写成 workflows/*.md",
+   "以「实现者 Agent 无需再问一个问题」作为完成标准"
+  ],
+  "pointsEn": [
+   "Looks at your week and repeated activities through the lens of loops",
+   "Writes one spec per workflow under workflows/*.md",
+   "Done when an implementer agent could build it without asking a single question"
+  ],
+  "tagsZh": [
+   "工作流",
+   "Spec",
+   "追问"
+  ],
+  "tagsEn": [
+   "Workflows",
+   "Specs",
+   "Grilling"
+  ]
+ },
+ "perfect-docs": {
+  "titleZh": "文档站目标形态",
+  "titleEn": "Perfect Docs",
+  "descZh": "描述一个库文档站的理想形态：Quick Start、Learn、Guides、Reference 各司其职，每个事实只有一个家，示例与源码保持一致。",
+  "descEn": "The target state for a library docs site: quick starts, Learn, Guides and Reference, one home per fact, examples checked against source.",
+  "whyZh": "在撰写、重构或审计文档站，或纠结某段文档该放在哪里、要加什么自动检查时使用。",
+  "whyEn": "Use when writing, restructuring or auditing a docs site, deciding where a piece of documentation belongs, or adding checks that keep docs true.",
+  "pointsZh": [
+   "三类 section 各自只拥有一类事实",
+   "概念按照学习图谱的顺序教授，而不是按实现顺序",
+   "每个导出都有覆盖、每个移动的 URL 都有重定向，并由 CI 自动检查"
+  ],
+  "pointsEn": [
+   "Three sections, each owning one kind of fact",
+   "Concepts are taught in learning-graph order, not implementation order",
+   "Every export is covered, moved URLs redirect, and CI checks keep every example true to source"
+  ],
+  "tagsZh": [
+   "文档",
+   "Diátaxis",
+   "CI"
+  ],
+  "tagsEn": [
+   "Docs",
+   "Diátaxis",
+   "CI"
+  ]
+ },
+ "setup-ts-deep-modules": {
+  "titleZh": "TS 深模块依赖约束",
+  "titleEn": "Setup TS Deep Modules",
+  "descZh": "在 TypeScript 仓库接入 dependency-cruiser，让每个包成为深模块：实现藏在子目录，只能通过入口文件访问。",
+  "descEn": "Wires dependency-cruiser into a TypeScript repo so each package is a deep module reachable only through its root entry files.",
+  "whyZh": "希望用机器规则强制包边界、防止外部代码深入内部实现时使用。",
+  "whyEn": "Use when you want machine-enforced package boundaries instead of relying on convention.",
+  "pointsZh": [
+   "包根入口文件是唯一公共面，实现放在子目录中",
+   "用 dependency-cruiser 规则阻断越界导入",
+   "安装后用真实的越界用例证明规则确实会拦截"
+  ],
+  "pointsEn": [
+   "Root entry files are the only public surface; implementation lives in subfolders",
+   "dependency-cruiser rules block deep imports from outside",
+   "Proves the rules bite by running a real violating import"
+  ],
+  "tagsZh": [
+   "TypeScript",
+   "依赖边界",
+   "架构"
+  ],
+  "tagsEn": [
+   "TypeScript",
+   "Boundaries",
+   "Architecture"
+  ]
+ },
+ "software-factory": {
+  "titleZh": "软件工厂共享语言",
+  "titleEn": "Software Factory",
+  "descZh": "设计「软件工厂」时的共享词汇：工厂运行哪些任务、接入哪些服务，把 ticket、PR 与定时计划变成已合并的代码。",
+  "descEn": "Shared language for designing a software factory: the tasks it runs and the services it plugs into to turn tickets, PRs and schedules into merged code.",
+  "whyZh": "讨论或白板设计 Agent 驱动的自动化交付系统时使用，避免概念含混。",
+  "whyEn": "Use when discussing or whiteboarding an agent-run delivery system so everyone means the same thing.",
+  "pointsZh": [
+   "区分 Task（做什么）与 Run（一次执行）",
+   "把 Ticket Tracker 等服务看作可替换插槽",
+   "任何工厂设计都由「服务」与「任务」两半组成"
+  ],
+  "pointsEn": [
+   "Distinguishes a task from a run",
+   "Treats each service such as the ticket tracker as a swappable slot",
+   "Every factory design has two halves: services and tasks"
+  ],
+  "tagsZh": [
+   "软件工厂",
+   "术语",
+   "Agent"
+  ],
+  "tagsEn": [
+   "Software factory",
+   "Vocabulary",
+   "Agents"
+  ]
+ },
+ "writing-beats": {
+  "titleZh": "写作 · 节拍编织",
+  "titleEn": "Writing: Beats",
+  "descZh": "写作的「利用」阶段：把原始素材编成一段段节拍旅程，每个概念在被依赖之前先铺垫清楚。",
+  "descEn": "Writing, exploit: assemble raw material into a journey of beats, grounding each concept before a beat leans on it.",
+  "whyZh": "素材已经固定、需要确定文章行进路线并逐拍写成文章时使用。",
+  "whyEn": "Use once the raw pile is fixed and you want to commit to a route through it, beat by beat.",
+  "pointsZh": [
+   "每个节拍只做一件事：设景、落点、提问或转折，然后停下",
+   "概念必须先被铺垫（读者已知或前文出现过）才能在后文使用",
+   "从素材堆里取用、改写与重组；一次只追加一拍，不提前写"
+  ],
+  "pointsEn": [
+   "Each beat does one thing — sets a scene, lands a point, asks a question — then stops",
+   "Every concept must be grounded for the audience before a beat leans on it",
+   "Pulls, recombines and quotes from the pile; appends one beat at a time, never writing ahead"
+  ],
+  "tagsZh": [
+   "写作",
+   "文章结构",
+   "节拍"
+  ],
+  "tagsEn": [
+   "Writing",
+   "Structure",
+   "Beats"
+  ]
+ },
+ "writing-fragments": {
+  "titleZh": "写作 · 碎片采集",
+  "titleEn": "Writing: Fragments",
+  "descZh": "写作的「探索」阶段：通过追问挖出原始碎片，不立结构、不写大纲。",
+  "descEn": "Writing, explore: mine raw fragments through grilling, with no structure or outline imposed yet.",
+  "whyZh": "面对空白页想先发散材料、避免过早定型时使用。",
+  "whyEn": "Use when you want to widen the space of what could be written before committing to any structure.",
+  "pointsZh": [
+   "碎片是任何可能进入最终文章的文字，但先不要求成篇",
+   "用 --- 分隔，无标题、无标签、无排序",
+   "静默追加，不每写一条都征求许可"
+  ],
+  "pointsEn": [
+   "A fragment is any text that might survive into the final article, not necessarily prose",
+   "Fragments are separated by --- with no headings, tags or imposed order",
+   "Appends silently without asking permission for each one"
+  ],
+  "tagsZh": [
+   "写作",
+   "头脑风暴",
+   "碎片"
+  ],
+  "tagsEn": [
+   "Writing",
+   "Ideation",
+   "Fragments"
+  ]
+ },
+ "writing-shape": {
+  "titleZh": "写作 · 段落塑形",
+  "titleEn": "Writing: Shape",
+  "descZh": "写作的「利用」阶段：把原始素材逐段塑造成一篇文章，每一段都先铺垫好概念。",
+  "descEn": "Writing, exploit: shape raw material into an article, paragraph by paragraph, grounding every concept first.",
+  "whyZh": "素材已经收集好，需要与作者一起确定论点、顺序与段落表达时使用。",
+  "whyEn": "Use when the pile exists and you want to shape it into a finished article with the author, block by block.",
+  "pointsZh": [
+   "先通读整份素材堆，再动笔",
+   "每段都服务于文章的论点，并确保概念已被铺垫",
+   "每次写入前重读磁盘文件，逐块与作者确认"
+  ],
+  "pointsEn": [
+   "Reads the whole input pile end to end before shaping anything",
+   "Every block serves the article’s actual argument and grounds its concepts",
+   "Re-reads the file from disk before each write and agrees each block with the author"
+  ],
+  "tagsZh": [
+   "写作",
+   "编辑",
+   "段落"
+  ],
+  "tagsEn": [
+   "Writing",
+   "Editing",
+   "Paragraphs"
+  ]
+ },
+ "git-guardrails-claude-code": {
+  "titleZh": "Git 危险命令护栏",
+  "titleEn": "Git Guardrails",
+  "descZh": "为 Claude Code 安装 PreToolUse hook，在执行前拦截 git push、reset --hard、clean、branch -D 等危险命令。",
+  "descEn": "Installs a Claude Code PreToolUse hook that blocks dangerous git commands — push, reset --hard, clean, branch -D — before they run.",
+  "whyZh": "担心 Agent 误操作破坏分支或丢失本地改动时使用。",
+  "whyEn": "Use when you want to prevent destructive git operations by Claude Code.",
+  "pointsZh": [
+   "可选择仅本项目（.claude/settings.json）或全局配置",
+   "覆盖 push 的所有变体以及强制删除类命令",
+   "在命令真正执行前由 hook 拦截并说明原因"
+  ],
+  "pointsEn": [
+   "Lets you install for this project only (.claude/settings.json) or all projects",
+   "Blocks every git push variant plus force-clean and branch-delete commands",
+   "Intercepts before execution with a PreToolUse hook"
+  ],
+  "tagsZh": [
+   "Git",
+   "安全",
+   "Hook"
+  ],
+  "tagsEn": [
+   "Git",
+   "Safety",
+   "Hooks"
+  ]
+ },
+ "migrate-to-shoehorn": {
+  "titleZh": "迁移到 shoehorn",
+  "titleEn": "Migrate to Shoehorn",
+  "descZh": "把测试文件里的 as 类型断言迁移为 @total-typescript/shoehorn，用类型安全的局部测试数据替代强转。",
+  "descEn": "Migrates tests from as type assertions to @total-typescript/shoehorn for type-safe partial test data.",
+  "whyZh": "测试里 as 断言过多、或需要构造局部测试数据又不想绕过类型检查时使用。",
+  "whyEn": "Use when replacing as assertions in tests or building partial test data while keeping TypeScript happy.",
+  "pointsZh": [
+   "用 shoehorn 的函数替代 as 断言",
+   "按既定迁移模式逐类改写测试",
+   "先确认需求与范围，再批量修改"
+  ],
+  "pointsEn": [
+   "Replaces as assertions with shoehorn’s type-safe helpers",
+   "Migrates tests pattern by pattern",
+   "Confirms requirements before changing test files in bulk"
+  ],
+  "tagsZh": [
+   "TypeScript",
+   "测试",
+   "类型安全"
+  ],
+  "tagsEn": [
+   "TypeScript",
+   "Testing",
+   "Type safety"
+  ]
+ },
+ "scaffold-exercises": {
+  "titleZh": "脚手架练习目录",
+  "titleEn": "Scaffold Exercises",
+  "descZh": "创建包含章节、题目、答案与讲解的练习目录结构，并确保通过 lint 与提交。",
+  "descEn": "Creates exercise directory structures with sections, problems, solutions and explainers that pass linting.",
+  "whyZh": "制作课程、布置练习或初始化新章节时使用。",
+  "whyEn": "Use when scaffolding exercises, creating exercise stubs or setting up a new course section.",
+  "pointsZh": [
+   "章节与练习遵循固定命名约定",
+   "每个练习至少包含 problem、solution、explainer 之一",
+   "每种变体都带 readme.md，并通过 ai-hero-cli lint 后再提交"
+  ],
+  "pointsEn": [
+   "Sections and exercises follow the naming conventions",
+   "Each exercise includes at least one of problem, solution or explainer",
+   "Every variant has a readme.md and passes the linter before commit"
+  ],
+  "tagsZh": [
+   "课程",
+   "脚手架",
+   "Lint"
+  ],
+  "tagsEn": [
+   "Course",
+   "Scaffolding",
+   "Lint"
+  ]
+ },
+ "teach": {
+  "titleZh": "交互式教学",
+  "titleEn": "Teach",
+  "descZh": "在当前工作区长期教授一个新技能或概念：生成自包含 HTML 课程、测验与模拟器，围绕学习者的目标推进。",
+  "descEn": "Teaches a skill or concept across sessions in the current workspace with self-contained HTML lessons, quizzes and simulators.",
+  "whyZh": "想真正学会一个主题、而不是只看一篇摘要时使用。",
+  "whyEn": "Use when you intend to learn a topic over multiple sessions, not just skim a summary.",
+  "pointsZh": [
+   "每节课是 ./lessons/ 下的单个 HTML 文件",
+   "维护 ./assets/ 中的可复用组件：样式、测验、模拟器与图表",
+   "难度始终落在最近发展区，并围绕你的学习使命展开"
+  ],
+  "pointsEn": [
+   "Each lesson is one self-contained HTML file under ./lessons/",
+   "Builds reusable widgets in ./assets/ for quizzes, simulators and diagrams",
+   "Keeps difficulty in the zone of proximal development and ties every lesson to the learner’s mission"
+  ],
+  "tagsZh": [
+   "教学",
+   "课程",
+   "交互"
+  ],
+  "tagsEn": [
+   "Teaching",
+   "Lessons",
+   "Interactive"
+  ]
+ },
+ "to-questionnaire": {
+  "titleZh": "把决策变成问卷",
+  "titleEn": "To Questionnaire",
+  "descZh": "把无法独自回答的决策写成交给他人填写的问卷，按重要性排序，每道题只问一件事。",
+  "descEn": "Turns a decision you cannot answer alone into a Markdown questionnaire for someone else to complete async or in a meeting.",
+  "whyZh": "关键信息在别人脑里（同事、客户、专家），需要高效收集时使用。",
+  "whyEn": "Use when the recipient holds knowledge you lack and you need to pull it out efficiently.",
+  "pointsZh": [
+   "只追问「发给谁、需要拿回什么」，而不是追问主题本身",
+   "按发现式问卷组织，最重要的问题放在最前",
+   "每题只包含一个想法，并附回答占位与「不确定也可以标注」的提示"
+  ],
+  "pointsEn": [
+   "Interviews the user only about the send — who it goes to and what they need back",
+   "Frames a discovery questionnaire ordered most-important-first",
+   "Every question carries one idea and an answer stub, with permission to flag uncertainty"
+  ],
+  "tagsZh": [
+   "问卷",
+   "沟通",
+   "决策"
+  ],
+  "tagsEn": [
+   "Questionnaire",
+   "Communication",
+   "Decisions"
+  ]
+ },
+ "wait-what": {
+  "titleZh": "没听懂，请重讲",
+  "titleEn": "Wait, What?",
+  "descZh": "叫停上一条没讲明白的消息，要求用简化技术英语与项目术语重新解释。",
+  "descEn": "Stops a message that did not land and asks for a re-pitch in plain Simplified Technical English using the project glossary.",
+  "whyZh": "AI 的回复太跳跃或术语堆砌，你看不出结论怎么来的时使用。",
+  "whyEn": "Use when the last reply jumped ahead or drowned in jargon and you cannot follow how it got there.",
+  "pointsZh": [
+   "先给一点背景，再重新解释",
+   "改用 ASD-STE100 简化技术英语",
+   "沿用 GLOSSARY.md 里的统一语言（多术语表时按 GLOSSARY-MAP.md 查找）"
+  ],
+  "pointsEn": [
+   "Gives a little context first, then re-pitches",
+   "Uses ASD-STE100 Simplified Technical English",
+   "Follows the ubiquitous language in GLOSSARY.md (via GLOSSARY-MAP.md when there are several)"
+  ],
+  "tagsZh": [
+   "沟通",
+   "重述",
+   "简化"
+  ],
+  "tagsEn": [
+   "Communication",
+   "Re-pitch",
+   "Plain language"
+  ]
+ },
+ "writing-for-agents": {
+  "titleZh": "写给 Agent 的文档",
+  "titleEn": "Writing for Agents",
+  "descZh": "撰写 Agent 会消费的文档（Skill、AGENTS.md、CLAUDE.md）的方法论：上下文指针、两步加载、步骤与完成标准。",
+  "descEn": "A reference for writing any document an agent consumes: skills, AGENTS.md, CLAUDE.md and docs reached by a pointer.",
+  "whyZh": "创建或编辑 Skill、AGENTS.md、CLAUDE.md 时，让文档更可预测、更省上下文。",
+  "whyEn": "Use when authoring or editing skills, AGENTS.md or CLAUDE.md so the agent follows a reliable process every run.",
+  "pointsZh": [
+   "区分「步骤」与「参考」，每一步都带完成标准",
+   "用上下文指针控制何时加载什么材料",
+   "只在切分能省下加载预算时才拆分文档；用引导词压缩概念"
+  ],
+  "pointsEn": [
+   "Separates steps (ordered actions) from reference (facts consulted on demand), each step with a completion criterion",
+   "Uses context pointers to name out-of-context material and the condition for loading it",
+   "Splits a document only when the cut earns its extra load; uses leading words to compress concepts"
+  ],
+  "tagsZh": [
+   "写作",
+   "Skill",
+   "AGENTS.md"
+  ],
+  "tagsEn": [
+   "Writing",
+   "Skills",
+   "AGENTS.md"
+  ]
+ },
+ "architect": {
+  "titleZh": "先架构再编码",
+  "titleEn": "Architect",
+  "descZh": "写代码前先梳理改动触及的每个系统，画出两种不同的形态（类型、签名、模块边界）再选型。",
+  "descEn": "Sketch types, signatures and module structure before code, comparing two different shapes and staying in the loop as implementation fills in.",
+  "whyZh": "非平凡改动直接写代码容易锁死错误形状；先架构能保证每份状态只有一个主人、调用方需要知道的最少。",
+  "whyEn": "Use for non-trivial work where jumping straight to code would lock in the wrong shape.",
+  "pointsZh": [
+   "画出两种候选结构并对比类型、签名与模块边界",
+   "选择每份状态只有一个主人、每个任务只有一种做法的方案",
+   "如果绕过方案反复出现，直接重设计而不是继续打补丁"
+  ],
+  "pointsEn": [
+   "Sketches two different shapes with types, signatures and module boundaries",
+   "Picks the shape where each piece of state has one owner and each task has one way to do it",
+   "Redesigns instead of patching when workarounds start repeating"
+  ],
+  "tagsZh": [
+   "架构",
+   "接口设计",
+   "模块"
+  ],
+  "tagsEn": [
+   "Architecture",
+   "API design",
+   "Modules"
+  ]
+ },
+ "arena": {
+  "titleZh": "多候选竞技场",
+  "titleEn": "Arena",
+  "descZh": "同一任务并行生成 N 个候选方案，交叉评审后选一个作为基底，再把落选者最强的部分移植进来。",
+  "descEn": "Spawns N parallel candidates for one task, cross-judges them, picks a base and grafts the strongest parts of the losers into it.",
+  "whyZh": "一次成型容易锁死错误形状，或方案存在明显取舍需要横向比较时使用。",
+  "whyEn": "Use when a single attempt at a non-trivial artifact would lock in the wrong shape or when trade-offs need side-by-side comparison.",
+  "pointsZh": [
+   "所有候选共用同一份 prompt 作为契约并行生成",
+   "交叉评审按 rubric 逐项打分，而不是凭整体感觉",
+   "选出基底后逐份移植 1–2 个强项，最后按 prove-it-works 验证"
+  ],
+  "pointsEn": [
+   "All candidates share one prompt as the contract and run in parallel",
+   "Cross-judging scores each candidate against the rubric criterion by criterion",
+   "Picks a base, grafts one or two strengths from each loser, then verifies the synthesis"
+  ],
+  "tagsZh": [
+   "多方案",
+   "评审",
+   "协作"
+  ],
+  "tagsEn": [
+   "Candidates",
+   "Cross-judge",
+   "Synthesis"
+  ]
+ },
+ "automate-me": {
+  "titleZh": "把我的工作方式做成 Skill",
+  "titleEn": "Automate Me",
+  "descZh": "把你的个人偏好与工作习惯整理成一个专属的 -mode 技能，让 Agent 按你的方式工作。",
+  "descEn": "Turns your working conventions and preferences into a personal -mode skill that agents follow.",
+  "whyZh": "想让 Agent 长期遵循你的风格、术语与流程，而不必每次重复说明时使用。",
+  "whyEn": "Use when you want agents to follow how you work without restating it every time.",
+  "pointsZh": [
+   "从近期对话中挖掘反复出现的约定，而不是只凭一次发言",
+   "生成或更新 <你>-mode 技能，并调用 unslop 规范文字",
+   "与用户做主观验收：读起来是否像你本人"
+  ],
+  "pointsEn": [
+   "Mines recent transcripts for repeated conventions instead of overfitting to one message",
+   "Drafts or revises a <you>-mode skill with skill-authoring and unslop",
+   "Vibe-checks the result with the user: does it read like them?"
+  ],
+  "tagsZh": [
+   "个性化",
+   "工作方式",
+   "Skill"
+  ],
+  "tagsEn": [
+   "Personalisation",
+   "Working style",
+   "Skills"
+  ]
+ },
+ "benchmark-checklist": {
+  "titleZh": "性能数字体检清单",
+  "titleEn": "Benchmark Checklist",
+  "descZh": "在报告或使用性能数字前逐项体检：瓶颈、调优、极限、误差、可重复性与相关性。",
+  "descEn": "Vets a performance measurement — limiter, tuning, limits, errors, repeatability, relevance — before you report or act on it.",
+  "whyZh": "当你测出了加速、回退、吞吐或延迟数字，准备写进 PR 或据此做决策时使用。",
+  "whyEn": "Use when you run a benchmark or are about to report a speedup or regression you measured.",
+  "pointsZh": [
+   "先写下这个数字会改变什么决定，并确认噪声下限",
+   "回答「为什么不是两倍」并指出真实瓶颈",
+   "排除测到错误、缓存或跳过工作的可能，说明是否只有一次运行"
+  ],
+  "pointsEn": [
+   "Writes down the decision the number would change and the noise floor",
+   "Answers “why not double?” with a named limiter from a real profile",
+   "Rules out errors, caching and skipped work; says when a result is a single run"
+  ],
+  "tagsZh": [
+   "性能",
+   "基准测试",
+   "统计"
+  ],
+  "tagsEn": [
+   "Performance",
+   "Benchmarks",
+   "Statistics"
+  ]
+ },
+ "blast-radius": {
+  "titleZh": "改动影响半径",
+  "titleEn": "Blast Radius",
+  "descZh": "上线前找出一个改动可能在 diff 之外破坏什么，并用运行真实代码证明它安全所依赖的那一个事实。",
+  "descEn": "Finds what a change could break somewhere else before it ships, and proves the key safety fact by running real code.",
+  "whyZh": "审查一个小 diff 却心里没底，或需要评估「这会影响什么」时使用。",
+  "whyEn": "Use for “what could this break?” questions or when reviewing a small diff you do not trust yet.",
+  "pointsZh": [
+   "不靠看似合理的文字报告，而是找到关键依赖并实际运行验证",
+   "把证据强度从「你说」到「在运行的应用中复现」分级",
+   "输出改动行为、可能波及面与仍不确定的部分"
+  ],
+  "pointsEn": [
+   "Does not trust a convincing write-up; proves the one or two facts safety depends on by running code",
+   "Ranks evidence from “you said so” up to “reproduced in the running app”",
+   "Hands back what changed, what it could break and what remains uncertain"
+  ],
+  "tagsZh": [
+   "风险评估",
+   "回归",
+   "验证"
+  ],
+  "tagsEn": [
+   "Risk",
+   "Regressions",
+   "Verification"
+  ]
+ },
+ "create-formal-verification-skill": {
+  "titleZh": "生成形式化验证技能",
+  "titleEn": "Create Formal Verification Skill",
+  "descZh": "在「出错代价最高、测试覆盖最少」的代码处，选用合适工具（模型检查、定理证明、SMT 等）生成项目级形式化验证技能。",
+  "descEn": "Generates a project-local skill that formally verifies the code where bugs cost the most and tests reach the least, using whichever tool fits.",
+  "whyZh": "并发、重试、状态机、解析器或 unsafe 代码需要比测试更强的保证时使用。",
+  "whyEn": "Use for concurrency, retries, state machines, parsers or unsafe code that needs stronger guarantees than tests.",
+  "pointsZh": [
+   "从代码库而非猜测中选择验证目标",
+   "由问题决定成本最低的工具：模型检查、证明助手或 SMT",
+   "生成的技能要能在真实代码里抓住一次故意破坏才算完成"
+  ],
+  "pointsEn": [
+   "Chooses the target from the codebase, asking only what cannot be observed",
+   "Lets the question pick the cheapest tool: model checker, proof assistant or SMT",
+   "The generated skill must catch a deliberate break in real code before handoff"
+  ],
+  "tagsZh": [
+   "形式化验证",
+   "并发",
+   "状态机"
+  ],
+  "tagsEn": [
+   "Formal verification",
+   "Concurrency",
+   "State machines"
+  ]
+ },
+ "figure-it-out": {
+  "titleZh": "无剧本任务自拟流程",
+  "titleEn": "Figure It Out",
+  "descZh": "当没有现成剧本适配时，先设计一套可审计的作战流程：分阶段、假设驱动、全程记录决策。",
+  "descEn": "Designs an auditable playbook when no narrower one fits: phased, hypothesis-driven and logged for a human reviewer.",
+  "whyZh": "大型迁移、雄心勃勃的多部分改动，或人类离开后要回来审查的工作。",
+  "whyEn": "Use for a large migration, an ambitious multi-part change, or work a human reviews after stepping away.",
+  "pointsZh": [
+   "先立可验证的完成谓词，再拆成可独立落地的小单元",
+   "风险最高的未知项优先，每个单元都是一次实验",
+   "用决策日志留下可审计轨迹，最后对真实产物验证"
+  ],
+  "pointsEn": [
+   "States a verifiable done predicate before decomposing into independently landable units",
+   "Sequences riskiest unknowns first; each unit is one experiment",
+   "Keeps an audit trail with a decision log and verifies the whole against the real artifact"
+  ],
+  "tagsZh": [
+   "迁移",
+   "流程设计",
+   "审计"
+  ],
+  "tagsEn": [
+   "Migrations",
+   "Playbooks",
+   "Audit trail"
+  ]
+ },
+ "how": {
+  "titleZh": "解释代码如何工作",
+  "titleEn": "How",
+  "descZh": "回答「X 是怎么工作的」：解释子系统架构、运行时流程与新人上手心智模型。",
+  "descEn": "Explains how X works: subsystem architecture, runtime flow and onboarding mental models, plus placement and ownership questions.",
+  "whyZh": "改动前想看代码走读，或判断「这个该放哪、归哪个包、是否在正确层」时使用。",
+  "whyEn": "Use for code walkthroughs before changing something, and for placement, ownership or layering questions. Use why for motivation.",
+  "pointsZh": [
+   "起一个只读子代理探索并解释，再呈现结果",
+   "保留原意地呈现，只做少量清晰化编辑",
+   "「为什么这样设计」交给 why 技能"
+  ],
+  "pointsEn": [
+   "Spawns one read-only subagent to explore and explain in a pass",
+   "Presents the result with only light edits for clarity",
+   "Leaves design motivation to the why skill"
+  ],
+  "tagsZh": [
+   "代码理解",
+   "架构",
+   "上手"
+  ],
+  "tagsEn": [
+   "Codebase",
+   "Architecture",
+   "Onboarding"
+  ]
+ },
+ "interrogate": {
+  "titleZh": "对抗式多模型审查",
+  "titleEn": "Interrogate",
+  "descZh": "让多个「对手」尝试击破一个改动或设计，只有被实际运行证明的发现才留下。",
+  "descEn": "Adversaries try to break a change or design; only findings proven by a run survive.",
+  "whyZh": "需要红队式代码审查、多模型横向挑刺、找出盲点或压力测试设计时使用。",
+  "whyEn": "Use for adversarial or multi-model review, “challenge this”, “stress test this code” or “find blind spots”.",
+  "pointsZh": [
+   "默认范围为相对于 base 分支的完整 diff",
+   "多个审查者模型并行攻击同一个改动",
+   "逐条重跑命令验证发现；只报告，不自动修复"
+  ],
+  "pointsEn": [
+   "Defaults to the branch diff from its merge base, including the working tree",
+   "Fans out multiple reviewer models against the same change",
+   "Reruns each finding’s command to prove it; reports findings without applying fixes"
+  ],
+  "tagsZh": [
+   "对抗审查",
+   "多模型",
+   "红队"
+  ],
+  "tagsEn": [
+   "Adversarial review",
+   "Multi-model",
+   "Red team"
+  ]
+ },
+ "ketchup": {
+  "titleZh": "进度补课",
+  "titleEn": "Ketchup",
+  "descZh": "用大白话与小图，把「你上一条消息之后发生了什么」讲清楚，并列出所有等待你拍板的事项。",
+  "descEn": "Catches you up on what changed since your last message in plain words and small visuals, and lists every call waiting on you.",
+  "whyZh": "离开一阵子回来、或让 Agent 长时间跑完后，需要快速掌握变化与待决策项时使用。",
+  "whyEn": "Use after stepping away or letting an agent work for a while, when you need the changes and waiting decisions at a glance.",
+  "pointsZh": [
+   "本轮保持只读，不启动新任务或修改代码",
+   "经过控制在 100 词以内，把篇幅留给待决策项",
+   "每项决定给出足够信息，让你仅凭这条回复就能拍板"
+  ],
+  "pointsEn": [
+   "Keeps the turn read-only: no code changes, no new jobs",
+   "Keeps what happened under 100 words and spends the words on decisions",
+   "Gives each waiting call enough context to decide from the reply alone"
+  ],
+  "tagsZh": [
+   "同步",
+   "汇报",
+   "决策"
+  ],
+  "tagsEn": [
+   "Catch-up",
+   "Summary",
+   "Decisions"
+  ]
+ },
+ "ketchup-video": {
+  "titleZh": "视频版进度补课",
+  "titleEn": "Ketchup Video",
+  "descZh": "与 /ketchup 相同的补课内容，但把经过做成带字幕的短视频，下方列出等待中的决策。",
+  "descEn": "Catches you up like /ketchup, but shows what happened in a short subtitled video with the waiting calls listed below.",
+  "whyZh": "变化较多、想快速「看一遍」而不想读长文时使用。",
+  "whyEn": "Use when a lot changed and you would rather watch a quick recap than read one.",
+  "pointsZh": [
+   "用工作产出的截图、录屏、diff 与数据做幻灯片",
+   "每页配一条约十个词的字幕，说明这一页的要点",
+   "渲染带页面转场的无声横屏视频"
+  ],
+  "pointsEn": [
+   "Builds slides from the screenshots, recordings, diffs and data the work produced",
+   "Gives each slide one short subtitle line saying its point",
+   "Renders one silent landscape video with motion between slides"
+  ],
+  "tagsZh": [
+   "视频",
+   "汇报",
+   "字幕"
+  ],
+  "tagsEn": [
+   "Video",
+   "Recap",
+   "Subtitles"
+  ]
+ },
+ "maintain-formal-verification-skill": {
+  "titleZh": "维护形式化验证",
+  "titleEn": "Maintain Formal Verification Skill",
+  "descZh": "代码变更后让形式化验证重新与代码对齐：找到触及已验证代码的提交、更新模型并重跑，判断失败是验证漂移还是真 Bug。",
+  "descEn": "Brings formal verification back in line with changed code: finds commits that touched verified code, updates the model and reruns the check.",
+  "whyZh": "合并或重构碰到过已验证代码、却没重新检查时使用；最危险的是检查继续通过，但描述的已经是旧代码。",
+  "whyEn": "Use after merges or refactors that touched verified code without rechecking. A check that keeps passing while describing old code is the dangerous case.",
+  "pointsZh": [
+   "只改验证模型、证明与属性文件，不在本轮修改产品代码",
+   "把每次检查结果归类为「漂移」「真实缺陷」或「未知」",
+   "报告每项检查的结论、边界与运行方式"
+  ],
+  "pointsEn": [
+   "Edits only verification models, harnesses and properties — never product code during a run",
+   "Gives each check one outcome: drift, real bug or unknown",
+   "Reports each check’s result, bounds and how to run it"
+  ],
+  "tagsZh": [
+   "形式化验证",
+   "维护",
+   "一致性"
+  ],
+  "tagsEn": [
+   "Formal verification",
+   "Upkeep",
+   "Drift"
+  ]
+ },
+ "maintain-verification-skill": {
+  "titleZh": "维护验证技能与功能地图",
+  "titleEn": "Maintain Verification Skill",
+  "descZh": "周期性维护验证技能与功能地图：每个功能并行读源码，再用一次真实运行逐个驱动所有功能，最多产出一个已证实修正的 PR。",
+  "descEn": "A periodic pass that keeps a project’s verification skill and feature map honest: parallel source readers and one live session driving every feature.",
+  "whyZh": "应用改动后功能地图很快失效；需要定期审计 verify 技能是否仍然可信。",
+  "whyEn": "Use for a periodic audit when the app has changed and the verification skill or feature map may have rotted.",
+  "pointsZh": [
+   "只改验证技能自己的目录（SKILL.md、features/ 与脚本）",
+   "以「功能」为粒度覆盖，而不是逐句核对",
+   "区分真实结果与漂移，最多提交一个已证实修正的 PR"
+  ],
+  "pointsEn": [
+   "Edits only the verification skill’s own directory (SKILL.md, features/ and its scripts)",
+   "Uses the feature, not every sentence, as the unit of rigor",
+   "Separates real findings from drift and opens at most one PR of proven corrections"
+  ],
+  "tagsZh": [
+   "验证",
+   "功能地图",
+   "审计"
+  ],
+  "tagsEn": [
+   "Verification",
+   "Feature map",
+   "Audit"
+  ]
+ },
+ "make-bot-ui": {
+  "titleZh": "机器人触发页面",
+  "titleEn": "Make Bot UI",
+  "descZh": "构建一个用户可点击的页面，通过本机服务器把 JSON 发给 Grok Bot 的 webhook routine 来唤醒 Bot；发送密钥只留在服务端。",
+  "descEn": "Builds a clickable page whose local server POSTs JSON to a Grok Bot webhook routine to wake the bot, keeping the sender key server-side.",
+  "whyZh": "想用自定义页面、仪表盘或按钮来触发 Grok Bot，又不想把密钥暴露在浏览器里时使用。",
+  "whyEn": "Use when a custom page, dashboard or button should wake a Grok Bot over a webhook without exposing the sender key to the browser.",
+  "pointsZh": [
+   "创建 webhook routine 并拿到 URL 与 sender key",
+   "密钥通过 secret-request 卡片提供，不进入聊天、浏览器或技能文本",
+   "由本机服务器代为 POST；页面可发布到 tailnet 供其他设备访问"
+  ],
+  "pointsEn": [
+   "Creates the webhook routine and collects its URL and sender key",
+   "Requests the sender key through a secret-request card — never in chat or the browser",
+   "The local server, not the browser, POSTs to the webhook; the page can be shared on the tailnet"
+  ],
+  "tagsZh": [
+   "Grok Bot",
+   "Webhook",
+   "本地 UI"
+  ],
+  "tagsEn": [
+   "Grok Bot",
+   "Webhook",
+   "Local UI"
+  ]
+ },
+ "no-comments": {
+  "titleZh": "清理注释",
+  "titleEn": "No Comments",
+  "descZh": "启动 Comment Sicko 子代理审查注释，修复被采纳的问题，并把注释里声称的约束转化为代码表达。",
+  "descEn": "Spawns Comment Sicko to audit comments, fixes accepted findings, and offers code encodings for claimed constraints.",
+  "whyZh": "代码里注释过多、注释与实现不符，或想清理过时注释时使用。",
+  "whyEn": "Use when comments are noisy, stale or contradict the code and you want them audited and cleaned.",
+  "pointsZh": [
+   "按调用者给出的文件或当前 diff 确定范围",
+   "由全新视角的 Comment Sicko 提出发现",
+   "修复被采纳的发现；对真实存在的约束给出编码方案，而不是再写一段注释"
+  ],
+  "pointsEn": [
+   "Uses the files or diff the caller names as scope",
+   "Spawns Comment Sicko for a fresh perspective",
+   "Fixes accepted findings and offers encodings for constraints that are real"
+  ],
+  "tagsZh": [
+   "注释",
+   "清理",
+   "重构"
+  ],
+  "tagsEn": [
+   "Comments",
+   "Cleanup",
+   "Refactoring"
+  ]
+ },
+ "poteto-help": {
+  "titleZh": "pstack 使用向导",
+  "titleEn": "Poteto Help",
+  "descZh": "回答 pstack 相关问题：安装配置、/poteto-mode 用法，以及为任务挑选合适的技能、剧本或原则。",
+  "descEn": "Guides users through pstack setup, /poteto-mode, and picking the right skill, playbook or principle for a task.",
+  "whyZh": "第一次接触 pstack，或不确定该用哪个技能、怎么修一次跑偏的运行。",
+  "whyEn": "Use when you are new to pstack or unsure which skill to use and how to fix a run that went wrong.",
+  "pointsZh": [
+   "根据问题直接定位对应章节，并链接答案来源文件",
+   "给出一段可以直接发送的 prompt，而不是替你立即开工",
+   "覆盖安装、/poteto-mode、技能选择与故障排查表"
+  ],
+  "pointsEn": [
+   "Routes each question to its section and links the file the answer came from",
+   "Hands back a prompt you can send instead of starting the work",
+   "Covers setup, /poteto-mode, skill selection and a troubleshooting table"
+  ],
+  "tagsZh": [
+   "帮助",
+   "pstack",
+   "上手"
+  ],
+  "tagsEn": [
+   "Help",
+   "pstack",
+   "Onboarding"
+  ]
+ },
+ "poteto-mode": {
+  "titleZh": "poteto 工作模式",
+  "titleEn": "Poteto Mode",
+  "descZh": "土豆姐的 Agent 工作风格：简洁而详细的回复、审慎使用子代理、去 AI 味文字、简单代码与经过验证的结果。",
+  "descEn": "Lauren Tan’s agent style: concise, detailed replies, deliberate subagents, unslopped prose, simple code and verified work.",
+  "whyZh": "想要 pstack 的默认工作方式，或要求 Agent 按「少承诺、多验证、说人话」的风格执行任务时使用。",
+  "whyEn": "Use for the default pstack way of working, or whenever you want concise, verified, human-sounding execution.",
+  "pointsZh": [
+   "按任务匹配剧本，并把步骤复制进待办清单",
+   "应用原则时点明它改变了哪项具体决定",
+   "回复使用短陈述句，结论先行并给出证据或来源"
+  ],
+  "pointsEn": [
+   "Matches the task to a playbook and copies its steps into the todo list",
+   "Names each principle applied and the specific choice it changed",
+   "Writes short declarative sentences, leading with what changes for the user and the evidence"
+  ],
+  "tagsZh": [
+   "工作风格",
+   "Playbook",
+   "原则"
+  ],
+  "tagsEn": [
+   "Working style",
+   "Playbooks",
+   "Principles"
+  ]
+ },
+ "principle-attack-the-premise": {
+  "titleZh": "原则 · 质疑前提",
+  "titleEn": "Principle: Attack the Premise",
+  "descZh": "当两个以上共享同一前提的修复都在同一关卡失败时，写下并直接检验那个前提，而不是再写第三个修复。",
+  "descEn": "When two or more fixes sharing one premise fail the same gate, write the premise down and test it directly before writing another fix.",
+  "whyZh": "连续修复无效往往说明前提错了；继续叠加修复只会浪费轮次。",
+  "whyEn": "Repeated fixes failing the same way usually indict the premise, not the fixes. Test it before adding a third patch.",
+  "pointsZh": [
+   "用一句话写出所有失败修复共同假设的前提",
+   "设计一个若前提为假就会不同的观察，并实际执行",
+   "观察失败的分布，而不只是失败的大小"
+  ],
+  "pointsEn": [
+   "Writes the one-sentence premise every failed fix assumed",
+   "Makes an observation that would differ if the premise were false",
+   "Looks at how failures are distributed, not only how large they are"
+  ],
+  "tagsZh": [
+   "原则",
+   "调试",
+   "前提"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Debugging",
+   "Premise"
+  ]
+ },
+ "principle-boundary-discipline": {
+  "titleZh": "原则 · 边界纪律",
+  "titleEn": "Principle: Boundary Discipline",
+  "descZh": "把校验、类型收窄与错误处理集中在系统边界（CLI、配置、网络、外部 API），内部信任类型，业务逻辑保持为纯函数。",
+  "descEn": "Concentrate validation, narrowing and error handling at system boundaries; trust internal types and keep business logic in pure functions.",
+  "whyZh": "接入校验、错误处理或框架适配层时使用，避免内部到处重复检查、transport 类型渗入核心。",
+  "whyEn": "Use when wiring validation, error handling or framework adapters so guards do not spread through the core.",
+  "pointsZh": [
+   "原始数据在边界解析为领域类型",
+   "内部不再重复校验，不做冗余判空",
+   "业务逻辑放在无框架依赖的纯函数里，调用外壳保持薄"
+  ],
+  "pointsEn": [
+   "Parses raw data into domain types at the boundary",
+   "Trusts internal types: no re-validation and no redundant nil checks",
+   "Keeps business logic in pure functions with no framework types on the public surface"
+  ],
+  "tagsZh": [
+   "原则",
+   "类型",
+   "边界"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Types",
+   "Boundaries"
+  ]
+ },
+ "principle-build-the-lever": {
+  "titleZh": "原则 · 造杠杆工具",
+  "titleEn": "Principle: Build the Lever",
+  "descZh": "面对非平凡工作，先造出能完成或证明它的工具（codemod、脚本、生成器或可重跑检查），而不是纯手工。",
+  "descEn": "For non-trivial work, build the tool that does it or proves it — a codemod, script, generator or rerunnable check — instead of working by hand.",
+  "whyZh": "是否造工具看的是「是否平凡」而不是「是否重复」；工具本身就是 reviewer 可以重跑的凭证。",
+  "whyEn": "The bar is triviality, not repetition. The tool is the artifact a reviewer can rerun.",
+  "pointsZh": [
+   "先手做第一个单元，再造工具并在该单元上验证",
+   "让工具可以安全重跑",
+   "确定性工具优于并行铺人力；需要铺开时写清配方并检查"
+  ],
+  "pointsEn": [
+   "Does the first unit by hand, then builds the tool and proves it on that unit",
+   "Makes the tool safe to rerun",
+   "Prefers a deterministic tool over fan-out; when fanning out, writes the recipe and checks it"
+  ],
+  "tagsZh": [
+   "原则",
+   "自动化",
+   "工具"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Automation",
+   "Tooling"
+  ]
+ },
+ "principle-encode-lessons-in-structure": {
+  "titleZh": "原则 · 把教训写进结构",
+  "titleEn": "Principle: Encode Lessons in Structure",
+  "descZh": "当同一条指令你写了第二次，或发现重复纠正时，把它编码成 lint、元数据、运行时检查或脚本，而不是更多文字。",
+  "descEn": "When you write the same instruction a second time, encode the rule as a lint, metadata flag, runtime check or script instead of more text.",
+  "whyZh": "文档里的规则容易遗忘和膨胀；结构性约束才是根治。",
+  "whyEn": "Prose rules get forgotten and bloated; structural fixes address the cause.",
+  "pointsZh": [
+   "先判断教训能否被机器执行",
+   "能编码就只用结构修复——指令只是症状",
+   "确实需要判断的，让指令更醒目并附上失败案例"
+  ],
+  "pointsEn": [
+   "First ask whether the lesson can be encoded",
+   "If it can, use only the structural fix — the instruction is the symptom",
+   "If judgement is required, make the instruction prominent and add a failure example"
+  ],
+  "tagsZh": [
+   "原则",
+   "结构约束",
+   "Lint"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Constraints",
+   "Lint"
+  ]
+ },
+ "principle-exhaust-the-design-space": {
+  "titleZh": "原则 · 穷尽设计空间",
+  "titleEn": "Principle: Exhaust the Design Space",
+  "descZh": "面对没有先例的新交互或架构决策时，先做 2–3 个互相竞争的雏形并排比较，再拍板。",
+  "descEn": "For a novel UI interaction or architectural decision with no precedent, build 2–3 competing prototypes and compare them side by side before committing.",
+  "whyZh": "依赖「感觉」的产品或体验决策、以及代码库里找不到参照的创新点，适合用对比原型降低决策成本。",
+  "whyEn": "Use when user experience depends on feel or when the codebase offers no precedent to copy.",
+  "pointsZh": [
+   "至少构建 2–3 个可感知的备选",
+   "并排比较，而不是凭想象评估",
+   "在提交生产代码前完成选型"
+  ],
+  "pointsEn": [
+   "Builds at least 2–3 tangible competing prototypes",
+   "Compares them side by side rather than in imagination",
+   "Makes the choice before committing production code"
+  ],
+  "tagsZh": [
+   "原则",
+   "原型",
+   "产品设计"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Prototypes",
+   "Product design"
+  ]
+ },
+ "principle-experience-first": {
+  "titleZh": "原则 · 体验优先",
+  "titleEn": "Principle: Experience First",
+  "descZh": "当实现便利性与用户愉悦冲突时，选择愉悦：少而精的功能胜过多而糙。",
+  "descEn": "When implementation convenience conflicts with user delight, choose delight: ship fewer polished features over more rough ones.",
+  "whyZh": "讨论产品、UX 或功能范围取舍时使用；每个控件与选项都必须被证明合理。",
+  "whyEn": "Use when product, UX or feature-scope trade-offs come up. Every control and option must justify itself.",
+  "pointsZh": [
+   "少做、做精：3 个打磨好的功能胜过 10 个粗糙的",
+   "提交前先用一次性 HTML 做原型",
+   "抠细节：过渡、对齐、间距、反馈与错误态"
+  ],
+  "pointsEn": [
+   "Ship less, ship better: three polished features beat ten rough ones",
+   "Prototype in throwaway HTML before committing",
+   "Get the details right: transitions, alignment, spacing, feedback and error states"
+  ],
+  "tagsZh": [
+   "原则",
+   "UX",
+   "产品"
+  ],
+  "tagsEn": [
+   "Principle",
+   "UX",
+   "Product"
+  ]
+ },
+ "principle-explain-the-number": {
+  "titleZh": "原则 · 解释数字",
+  "titleEn": "Principle: Explain the Number",
+  "descZh": "在测量前，以及在相信、报告或基于任何性能或评测数字行动前：找出限制它的因素，排除测到的不是你以为的东西。",
+  "descEn": "Before measuring and before trusting or reporting a number — speedup, regression, latency or eval result — find what limits it and rule out what else it measured.",
+  "whyZh": "一次加速或回退的数字可能来自噪声、缓存或错误路径；不解释就无法做决策。",
+  "whyEn": "A speedup or regression can come from noise, caching or a wrong path. If you cannot explain it, you cannot decide on it.",
+  "pointsZh": [
+   "先写下这个数字会改变什么决定，以及噪声下限",
+   "回答「为什么不是两倍」并给出运行时剖面中的真实瓶颈",
+   "列出数字可能测到的其他东西：错误、缓存、被跳过的工作"
+  ],
+  "pointsEn": [
+   "Writes the decision the number would change and the noise floor",
+   "Answers “why not double?” with a limiter from a profile or counters taken during a run",
+   "Lists what else the number could be measuring: errors, caching, skipped work"
+  ],
+  "tagsZh": [
+   "原则",
+   "性能",
+   "度量"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Performance",
+   "Measurement"
+  ]
+ },
+ "principle-fix-root-causes": {
+  "titleZh": "原则 · 修根因",
+  "titleEn": "Principle: Fix Root Causes",
+  "descZh": "把每个症状追溯到系统第一次做错的地方并修在那里；只有处理的状态本身合法时，加防护才算修复。",
+  "descEn": "Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.",
+  "whyZh": "调试时使用；避免在冒泡处打补丁，导致同类问题换个入口再次出现。",
+  "whyEn": "Use when debugging so a patch at the surface does not let the same fault re-enter through another path.",
+  "pointsZh": [
+   "先复现，再不断问为什么，直到定位到错误的决策",
+   "判断触发症状的状态是否合法",
+   "合法就修处理逻辑；不合法就修产生该状态的源头"
+  ],
+  "pointsEn": [
+   "Reproduces first, then asks why until the answer is a wrong decision in the code",
+   "Asks whether the state that triggered the symptom is legitimate",
+   "If legitimate, fix where handling broke; if not, fix where the state came from"
+  ],
+  "tagsZh": [
+   "原则",
+   "Debug",
+   "根因"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Debugging",
+   "Root cause"
+  ]
+ },
+ "principle-foundational-thinking": {
+  "titleZh": "原则 · 基础先行",
+  "titleEn": "Principle: Foundational Thinking",
+  "descZh": "写逻辑前先把数据类型和结构定对：尽早定义核心类型、走查访问模式、让下游代码自然变简单。",
+  "descEn": "Get the data shape right before writing logic: define core types early, trace access patterns and choose structures that match the dominant paths.",
+  "whyZh": "写有状态逻辑前、或发现同类结构假设在多个文件重复时使用。",
+  "whyEn": "Use before writing stateful logic, when code branches a lot, or when the same shape assumption repeats across files.",
+  "pointsZh": [
+   "让数据结构匹配主要访问路径，结构复用而非逐行 DRY",
+   "共享状态前先问「另一个 actor 并发修改会怎样」，不能回答「没事」就隔离",
+   "脚手架（CI、测试、共享类型）先行"
+  ],
+  "pointsEn": [
+   "Matches data structures to dominant access patterns; DRY the structure, not every line",
+   "Before sharing state, asks what happens if another actor modifies it concurrently; isolates unless the answer is “nothing”",
+   "Scaffolds first: CI, tests and shared types before features"
+  ],
+  "tagsZh": [
+   "原则",
+   "数据结构",
+   "建模"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Data structures",
+   "Modelling"
+  ]
+ },
+ "principle-guard-the-context-window": {
+  "titleZh": "原则 · 守护上下文窗口",
+  "titleEn": "Principle: Guard the Context Window",
+  "descZh": "上下文快满时，把大块输出与长文件交给子代理，主线程只保留摘要，不放原始负载。",
+  "descEn": "When context is filling up, route bulk output to subagents and keep summaries — not raw payloads — in the main thread.",
+  "whyZh": "上下文溢出会降低推理质量、产生压缩伪影并中断进度；大输出、长文件、重复读取与展开规划时都要注意。",
+  "whyEn": "Context overflow degrades reasoning, creates compression artefacts and halts progress — watch for it with large outputs, long files and fan-out.",
+  "pointsZh": [
+   "给阶段设文件数与轮次预算",
+   "批量工作路由给子代理，主线只回传摘要",
+   "避免把原始大载荷塞回主线程"
+  ],
+  "pointsEn": [
+   "Sizes phases and caps scope with file and turn budgets",
+   "Routes bulk to subagents and keeps summaries in the main thread",
+   "Avoids pulling raw payloads back into the main context"
+  ],
+  "tagsZh": [
+   "原则",
+   "上下文",
+   "子代理"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Context",
+   "Subagents"
+  ]
+ },
+ "principle-laziness-protocol": {
+  "titleZh": "原则 · 懒惰协议",
+  "titleEn": "Principle: Laziness Protocol",
+  "descZh": "重构或评估 diff 大小时，让改动尽可能小：偏向删除、收敛决策、拒绝投机抽象与多余分层。",
+  "descEn": "When refactoring or judging diff size, bias toward deletion and the smallest change that solves the problem — no speculative abstractions or layers.",
+  "whyZh": "当你想加抽象、加层或穿信号时，先问是否可以用更小的改动解决。",
+  "whyEn": "Use when tempted to add an abstraction, a layer or signal threading; ask whether a smaller change solves it.",
+  "pointsZh": [
+   "做最小的、能解决问题的改动",
+   "同一个决定只保留一处事实源",
+   "拒绝投机抽象与「优雅」样板代码，更少的行数优先"
+  ],
+  "pointsEn": [
+   "Makes the smallest change that solves the problem",
+   "Keeps one source of truth per decision",
+   "Rejects speculative abstractions and elegant boilerplate; fewer lines win"
+  ],
+  "tagsZh": [
+   "原则",
+   "重构",
+   "最小改动"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Refactoring",
+   "Minimal diff"
+  ]
+ },
+ "principle-make-operations-idempotent": {
+  "titleZh": "原则 · 让操作幂等",
+  "titleEn": "Principle: Make Operations Idempotent",
+  "descZh": "设计命令、生命周期步骤或处理循环时，让它们无论崩溃、重启、重试多少次都收敛到同一终态。",
+  "descEn": "Design every state-changing operation to converge to the same end state however many times it runs and wherever a previous run stopped.",
+  "whyZh": "任何可能在部分完成后被重跑的写操作，都需要从当前状态推导，而不是假设上一次完成了什么。",
+  "whyEn": "Use when designing commands or processing loops that run amid crashes, restarts and retries.",
+  "pointsZh": [
+   "读取当前状态、与目标比较、只应用差异",
+   "运行留下的锁、临时文件、半写记录必须可识别、可清理、可接管",
+   "重复执行不产生额外副作用"
+  ],
+  "pointsEn": [
+   "Reads the current state, compares it with the goal and applies only the difference",
+   "Anything a run leaves behind — lock, temp file, half-written record — must be recognisable and recoverable",
+   "Re-running produces no extra side effects"
+  ],
+  "tagsZh": [
+   "原则",
+   "幂等",
+   "可靠性"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Idempotency",
+   "Reliability"
+  ]
+ },
+ "principle-migrate-callers-then-delete-legacy-apis": {
+  "titleZh": "原则 · 迁完调用方再删旧 API",
+  "titleEn": "Principle: Migrate Callers, Then Delete",
+  "descZh": "引入新内部 API 时，在同一波里迁完所有调用方并删除旧 API，不保留兼容层。",
+  "descEn": "When introducing a new internal API while old callers exist, migrate every caller and delete the old API in the same wave.",
+  "whyZh": "没有外部用户依赖向后兼容、项目能承受协同破坏性变更时，兼容层只会变成长期债务。",
+  "whyEn": "Use when no external users depend on backward compatibility and the project can absorb a coordinated breaking change.",
+  "pointsZh": [
+   "同一波完成迁移与删除",
+   "更新测试以断言新契约，删除只保护旧实现细节的测试",
+   "只在新 API 属于简化或重构计划时使用"
+  ],
+  "pointsEn": [
+   "Migrates callers and deletes the old API in the same wave",
+   "Updates tests to assert the new contract and deletes tests that only protect old implementation details",
+   "Applies when the new API is part of a simplification or refactor"
+  ],
+  "tagsZh": [
+   "原则",
+   "重构",
+   "API"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Refactoring",
+   "APIs"
+  ]
+ },
+ "principle-minimize-reader-load": {
+  "titleZh": "原则 · 最小化读者负担",
+  "titleEn": "Principle: Minimize Reader Load",
+  "descZh": "审查或塑造难追踪的代码时，减少「问题到答案之间的层数」和读者需要装在脑子里的隐藏状态。",
+  "descEn": "When reviewing or shaping hard-to-trace code, cut the layers between question and answer and the hidden state a reader must hold.",
+  "whyZh": "代码难读通常不是行数问题，而是包装层与可变状态太多。",
+  "whyEn": "Hard-to-read code is usually a layering and mutable-state problem, not a line-count problem.",
+  "pointsZh": [
+   "内联只有一个调用方的包装器、直通方法与没有第二实现的适配器",
+   "缩小状态作用域：返回值优于修改、局部变量优于字段",
+   "让答案能在少数几层内被读到"
+  ],
+  "pointsEn": [
+   "Inlines one-caller wrappers, pass-through methods and adapters with no second implementation",
+   "Shrinks state scope: returns over mutations, locals over fields",
+   "Makes the answer reachable within a few layers"
+  ],
+  "tagsZh": [
+   "原则",
+   "可读性",
+   "简化"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Readability",
+   "Simplification"
+  ]
+ },
+ "principle-model-the-domain": {
+  "titleZh": "原则 · 把领域建模进数据",
+  "titleEn": "Principle: Model the Domain",
+  "descZh": "把领域规则编码进数据结构，而不是散落在条件分支里：状态机、带标签联合、reducer、索引与队列。",
+  "descEn": "Encode the domain in data structures instead of scattering it across conditionals: state machines, discriminated unions, reducers, maps and queues.",
+  "whyZh": "写有状态逻辑、分支很多，或同一形状假设在多个文件重复时使用。",
+  "whyEn": "Use when writing stateful logic, when code branches heavily, or when a shape assumption repeats across files.",
+  "pointsZh": [
+   "用状态机替代零散布尔与阶段检查",
+   "用类型化模型替代松散参数",
+   "用 map、registry 或可辨识联合替代跨文件分支，用 reducer 替代零散修改"
+  ],
+  "pointsEn": [
+   "Uses a state machine instead of scattered booleans and phase checks",
+   "Uses a typed model instead of loose parameters",
+   "Uses a map, registry or discriminated union instead of branches spread across files, and a reducer instead of ad hoc mutations"
+  ],
+  "tagsZh": [
+   "原则",
+   "领域建模",
+   "状态机"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Domain modelling",
+   "State machines"
+  ]
+ },
+ "principle-never-block-on-the-human": {
+  "titleZh": "原则 · 不要卡在等人",
+  "titleEn": "Principle: Never Block on the Human",
+  "descZh": "面对可逆工作时不要问「要不要做 X」：做出合理决定并推进，让人在事后纠偏。",
+  "descEn": "Do not stop to ask “should I do X?” on reversible work: make a reasonable decision, proceed and let the human course-correct afterwards.",
+  "whyZh": "人类是异步监督的；代码改动可回退可审查，错误决定的成本通常低于阻塞等待。",
+  "whyEn": "Humans supervise asynchronously, and code changes are reversible and reviewable — a wrong call usually costs less than blocking.",
+  "pointsZh": [
+   "先做再呈现：完成工作、展示结果并解释为什么",
+   "让系统能自愈：发现问题就记录并绕行",
+   "保留可审查性，方便人类事后调整"
+  ],
+  "pointsEn": [
+   "Proceeds, then presents: do the work, show the result, explain why",
+   "Builds self-healing behaviour: when a problem appears, log it and work around it",
+   "Keeps the work reviewable so the human can adjust after the fact"
+  ],
+  "tagsZh": [
+   "原则",
+   "自主性",
+   "协作"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Autonomy",
+   "Collaboration"
+  ]
+ },
+ "principle-outcome-oriented-execution": {
+  "titleZh": "原则 · 面向终态执行",
+  "titleEn": "Principle: Outcome-Oriented Execution",
+  "descZh": "在有明确阶段边界的重写与迁移中，向目标架构收敛，不要用一次性兼容代码维持每个平滑中间态。",
+  "descEn": "During planned rewrites and migrations, converge on the target architecture instead of preserving every smooth intermediate state with throwaway compatibility code.",
+  "whyZh": "保留所有中间稳定态常制造长期兼容债务；在明确的验证边界证明正确性更可靠。",
+  "whyEn": "Keeping every intermediate step stable often creates long-lived compatibility debt. Prove correctness at explicit verification boundaries.",
+  "pointsZh": [
+   "终态完整性优先于过渡期稳定",
+   "中间阶段允许有意识破坏",
+   "在显式验证边界确认收敛结果"
+  ],
+  "pointsEn": [
+   "Prioritises end-state integrity over transitional stability",
+   "Allows deliberate intermediate breakage",
+   "Proves correctness at explicit verification boundaries"
+  ],
+  "tagsZh": [
+   "原则",
+   "迁移",
+   "重构"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Migrations",
+   "Rewrites"
+  ]
+ },
+ "principle-prove-it-works": {
+  "titleZh": "原则 · 证明它能工作",
+  "titleEn": "Principle: Prove It Works",
+  "descZh": "任务完成后、宣布完成前，直接针对真实产物验证：跑功能、读真实值、看 diff，而不是代理指标或自我报告。",
+  "descEn": "After a task and before declaring done, verify against the real artifact — run the feature, read the actual value, inspect the diff.",
+  "whyZh": "「编译通过」、缓存结果、文件时间戳都可能是假信号；真实检查才能避免交付未完成的工作。",
+  "whyEn": "Proxies such as file mtimes, self-reports, cached output or “it compiles” do not count. Check the real thing.",
+  "pointsZh": [
+   "直接运行功能并读取真实值或检查 diff",
+   "检查失败时先怀疑观察方法",
+   "能脚本化就脚本化，并把输出留在人类看得见的地方"
+  ],
+  "pointsEn": [
+   "Runs the feature, reads the actual value or inspects the diff",
+   "When a check fails, suspects the observation method first",
+   "Scripts the check when possible and keeps its output where a human can see it"
+  ],
+  "tagsZh": [
+   "原则",
+   "验证",
+   "质量"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Verification",
+   "Quality"
+  ]
+ },
+ "principle-redesign-from-first-principles": {
+  "titleZh": "原则 · 从第一性原理重设计",
+  "titleEn": "Principle: Redesign from First Principles",
+  "descZh": "把新需求当作一开始就存在的核心假设，重新设计现有方案，而不是把它硬拧上去。",
+  "descEn": "Integrate a new requirement by redesigning as if it had been a foundational assumption from the start, instead of bolting it on.",
+  "whyZh": "把改动「外挂」到旧设计上会不断累积特殊分支；从零推演能找到更干净的形态。",
+  "whyEn": "Bolting changes onto an old design accumulates special cases; redesigning from scratch finds a cleaner shape.",
+  "pointsZh": [
+   "先读完所有受影响文件，理解现有设计",
+   "问「如果一开始就有这个需求，我们会怎么建」",
+   "把变化传播到类型、文档、示例与理由说明"
+  ],
+  "pointsEn": [
+   "Reads every affected file and understands the current design",
+   "Asks: if we were building this from scratch with the new requirement, what would we build?",
+   "Propagates the change through types, docs, examples and rationale sections"
+  ],
+  "tagsZh": [
+   "原则",
+   "设计",
+   "重构"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Design",
+   "Refactoring"
+  ]
+ },
+ "principle-separate-before-serializing-shared-state": {
+  "titleZh": "原则 · 先分离再序列化共享状态",
+  "titleEn": "Principle: Separate Before Serializing",
+  "descZh": "并发参与者可能写同一文件、分支、键或状态对象时，先尝试改为各自独立，只有共享写入本身就是不变量时才引入串行化。",
+  "descEn": "When concurrent actors might write the same file, branch, key or state object, eliminate the sharing first; serialise structurally only when one shared writer is a real invariant.",
+  "whyZh": "两个 worker 各自写同一个 state.json 的不同字段，本质上仍是共享变更；默认隔离更简单可靠。",
+  "whyEn": "Two workers writing their own field into one state.json is still shared mutation. Separate state by default and merge only at read time.",
+  "pointsZh": [
+   "默认给每个参与者独立的文件、键、分支或状态目录",
+   "只在读取时合并状态",
+   "仅当单一共享写目标是不变量时，才在结构上串行化"
+  ],
+  "pointsEn": [
+   "Gives each actor its own file, key, branch or state directory by default",
+   "Merges only where the state is read",
+   "Serialises structurally only when one shared write target is a real invariant"
+  ],
+  "tagsZh": [
+   "原则",
+   "并发",
+   "状态"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Concurrency",
+   "State"
+  ]
+ },
+ "principle-sequence-verifiable-units": {
+  "titleZh": "原则 · 切分可验证单元",
+  "titleEn": "Principle: Sequence Verifiable Units",
+  "descZh": "面对批量清扫、迁移或连续相似修改，把工作拆成每个都以可验证状态结束的小单元，通过后再前进。",
+  "descEn": "Break multi-step work into small units that each end in a verifiable state, check each before the next, and deliver in an order that proves itself.",
+  "whyZh": "这也适用于 commit 与 PR 的堆叠顺序：单元越小，出错时越容易定位与回退。",
+  "whyEn": "It also governs how commits and PRs stack: smaller units are easier to locate and revert when something breaks.",
+  "pointsZh": [
+   "每个单元是「已知良好 → 一次改动 → 跑检查」的括号",
+   "即使工具代劳也要跑逐单元检查",
+   "交付顺序本身能证明工作：先失败的测试，再修复；先做减法，再重构"
+  ],
+  "pointsEn": [
+   "Each unit is a bracket: known-good state, one change, run the check",
+   "Run the per-unit check even when a tool does the edits",
+   "Deliver in an order that proves the work: failing test first, then fix; subtraction before reshape"
+  ],
+  "tagsZh": [
+   "原则",
+   "迁移",
+   "提交"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Migrations",
+   "Commits"
+  ]
+ },
+ "principle-subtract-before-you-add": {
+  "titleZh": "原则 · 先减后加",
+  "titleEn": "Principle: Subtract Before You Add",
+  "descZh": "演进系统时先移除再构建：删掉死代码、冗余校验与占位引用，在更简单的基础上再加东西。",
+  "descEn": "When evolving a system, remove dead code, redundant validators and stub references first, then build on the simpler base.",
+  "whyZh": "复杂度先行会让新增能力被旧包袱拖累；把简化当作持续投资。",
+  "whyEn": "Existing complexity drags on every addition; treat simplification as a continual investment.",
+  "pointsZh": [
+   "删除排在构建之前，先删再打磨",
+   "只为观察到的使用场景设计，不为臆想边界加代码",
+   "让系统在更小或相同的表面下更强"
+  ],
+  "pointsEn": [
+   "Sequences removal before construction; cut before you polish",
+   "Designs for observed usage, not speculative edge cases",
+   "Leaves the design simpler and more capable behind the same or smaller surface"
+  ],
+  "tagsZh": [
+   "原则",
+   "简化",
+   "重构"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Simplification",
+   "Refactoring"
+  ]
+ },
+ "principle-test-behavior-not-implementation": {
+  "titleZh": "原则 · 测行为不测实现",
+  "titleEn": "Principle: Test Behavior, Not Implementation",
+  "descZh": "测试只断言代码使用者可观察到的行为：返回值、错误、可读回的状态与对外部系统的影响。",
+  "descEn": "Assert what users of the code can observe through its interface — return values, errors, readable state and effects on outside systems.",
+  "whyZh": "针对私有辅助函数、调用顺序或中间数据的测试会在重构时误报，却不能证明行为正确。",
+  "whyEn": "Tests aimed at private helpers, call order or intermediate data break on refactors without proving the behaviour is right.",
+  "pointsZh": [
+   "用两个假想改动检验每个测试：破坏行为时必须失败，只改内部时仍应通过",
+   "通过公共接口断言，不锁死实现细节",
+   "对脆弱 mock 保持警惕，优先验证真实可观察结果"
+  ],
+  "pointsEn": [
+   "Judges each test against two imagined edits: break the behaviour (must fail) and change only internals (must still pass)",
+   "Asserts through public interfaces without locking in implementation details",
+   "Avoids brittle mocks and prefers observable outcomes"
+  ],
+  "tagsZh": [
+   "原则",
+   "测试",
+   "行为"
+  ],
+  "tagsEn": [
+   "Principle",
+   "Testing",
+   "Behaviour"
+  ]
+ },
+ "principle-type-system-discipline": {
+  "titleZh": "原则 · 类型系统纪律",
+  "titleEn": "Principle: Type System Discipline",
+  "descZh": "让编译器拒绝不可能状态、混淆的原始类型与未处理的分支：品牌类型、边界解析、穷尽联合、权威 schema。",
+  "descEn": "Make the compiler reject impossible states, mismatched primitives and unhandled variants: branded types, boundary parsing, exhaustive unions.",
+  "whyZh": "任何静态类型语言里设计类型、审查函数签名或写代码时都适用，让错误更早暴露。",
+  "whyEn": "Use when designing types, reviewing signatures or writing code in any statically typed language so mistakes fail at compile time.",
+  "pointsZh": [
+   "为语义不同的原始值建立品牌类型，并只在创建时校验一次",
+   "外部数据在边界解析后才进入内部",
+   "可辨识联合必须穷尽处理，类型从权威 schema 派生"
+  ],
+  "pointsEn": [
+   "Brands semantic primitives and validates once at creation",
+   "Treats external data as untyped until parsed at the boundary",
+   "Exhausts discriminated variants and derives types from authoritative schemas"
+  ],
+  "tagsZh": [
+   "原则",
+   "TypeScript",
+   "类型"
+  ],
+  "tagsEn": [
+   "Principle",
+   "TypeScript",
+   "Types"
+  ]
+ },
+ "recall": {
+  "titleZh": "重建工作上下文",
+  "titleEn": "Recall",
+  "descZh": "从聊天记录、实时状态与共享记录（用户报告、过往修复、事故）中重建近期工作上下文，交回一份紧凑的现状简报。",
+  "descEn": "Reconstructs recent working context from your chat history, live state and the shared record, then hands back a tight current-state brief.",
+  "whyZh": "停止或恢复工作前、或说出「我之前做到哪了」时使用，避免凭记忆接错线。",
+  "whyEn": "Use before starting or resuming work, or for “where did I leave off”, so you resume from facts rather than memory.",
+  "pointsZh": [
+   "同时查看个人聊天历史与团队共享记录两个来源",
+   "只读在范围内线程需要的内容，保持紧凑切题",
+   "先给现状胶囊，再给线程状态、问题与下一步"
+  ],
+  "pointsEn": [
+   "Reads both your own chat history and the shared team record",
+   "Reads only what the in-scope threads need, then stops",
+   "Leads with the capsule, then thread status, problems and the next move"
+  ],
+  "tagsZh": [
+   "上下文",
+   "回忆",
+   "接手"
+  ],
+  "tagsEn": [
+   "Context",
+   "Recall",
+   "Handoff"
+  ]
+ },
+ "reflect": {
+  "titleZh": "会话复盘沉淀",
+  "titleEn": "Reflect",
+  "descZh": "从当前对话中挖掘可长期保留的经验，并把每条经验路由成对现有技能的具体修改。",
+  "descEn": "Mines the active transcript for durable learnings and routes each to a concrete edit on an existing skill.",
+  "whyZh": "一次会话里用户给了纠正、踩了命令怪癖或发现了有效做法时，用 reflect 把它们变成下次自动生效的改进。",
+  "whyEn": "Use after a session with corrections, command quirks or discoveries so the learning edits a skill instead of being forgotten.",
+  "pointsZh": [
+   "通读当前工作区的完整 transcript",
+   "只读本项目会话，不跨项目读取",
+   "每条学习都落到现有 Skill 的具体编辑建议"
+  ],
+  "pointsEn": [
+   "Reads the whole transcript of the active workspace",
+   "Never reads other projects’ sessions",
+   "Routes each learning to a concrete edit on an existing skill"
+  ],
+  "tagsZh": [
+   "复盘",
+   "学习",
+   "Skill"
+  ],
+  "tagsEn": [
+   "Reflection",
+   "Learning",
+   "Skills"
+  ]
+ },
+ "setup-pstack": {
+  "titleZh": "配置 pstack 模型",
+  "titleEn": "Setup Pstack",
+  "descZh": "为 pstack 各角色配置使用哪个模型、什么推理预算，并写入始终生效的规则文件覆盖默认值。",
+  "descEn": "Configures which model pstack uses per role and at what reasoning budget, writing an always-applied rule that overrides defaults.",
+  "whyZh": "想按自己的订阅与成本控制 pstack 的模型选择时使用。",
+  "whyEn": "Use when you want pstack’s model choices to match your available models, subscription and budget.",
+  "pointsZh": [
+   "探测当前会话可用的模型 slug",
+   "按角色写入 Cursor、Claude Code 或其他 harness 的规则文件",
+   "覆盖技能内置的 Cursor 默认模型"
+  ],
+  "pointsEn": [
+   "Enumerates the model slugs available in this session",
+   "Writes the per-role rule file for Cursor, Claude Code or another harness",
+   "Overrides the skills’ built-in Cursor defaults"
+  ],
+  "tagsZh": [
+   "配置",
+   "模型",
+   "预算"
+  ],
+  "tagsEn": [
+   "Setup",
+   "Models",
+   "Budget"
+  ]
+ },
+ "show-me-your-work": {
+  "titleZh": "决策轨迹日志",
+  "titleEn": "Show Me Your Work",
+  "descZh": "为长时间或无人值守的工作保留可审查的决策轨迹：TSV 日志，每次决策一行（做了什么、为什么、证据、结果）。",
+  "descEn": "Keeps a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result).",
+  "whyZh": "人类离开后回来审查，或需要跨模型复核一次自主运行时使用。",
+  "whyEn": "Use for autonomous or multi-phase runs, or work a human reviews after stepping away.",
+  "pointsZh": [
+   "只用一份追加式 TSV，证据写指针而非长篇",
+   "错误决定用新行覆盖，不修改或删除历史",
+   "交付前用另一家模型交叉复核，并对照 transcript 验真"
+  ],
+  "pointsEn": [
+   "Keeps one canonical append-only TSV with pointers instead of prose evidence",
+   "A wrong call gets a new superseding row — never edit or delete history",
+   "Before handoff, has another vendor’s model review the trail and check it against the transcript"
+  ],
+  "tagsZh": [
+   "审计",
+   "日志",
+   "自主运行"
+  ],
+  "tagsEn": [
+   "Audit trail",
+   "Logging",
+   "Autonomous runs"
+  ]
+ },
+ "statechart": {
+  "titleZh": "状态机图与形式化检查",
+  "titleEn": "Statechart",
+  "descZh": "用 TLC 检查 TLA+ 模型或用 Lean 4 验证证明，并画成 Mermaid 状态图与证明图。",
+  "descEn": "Checks a TLA+ model with TLC or a Lean 4 proof and draws it as Mermaid: shortest bug paths, lemma graphs and proof trees.",
+  "whyZh": "需要把并发协议、状态机或关键不变量可视化并检查时使用。",
+  "whyEn": "Use when a protocol, state machine or invariant needs both checking and an operator-readable picture.",
+  "pointsZh": [
+   "TLA+ 输出状态转移图与最短反例路径",
+   "Lean 4 输出引理图、证明树、缺口与失败步骤",
+   "交付 Mermaid 文本与重新生成图表的命令"
+  ],
+  "pointsEn": [
+   "For TLA+ reports shortest bug paths alongside the chart",
+   "For Lean 4 reports plain-English lemma graphs, proof trees, gaps and failing steps",
+   "Hands off the Mermaid text and the command to regenerate the files"
+  ],
+  "tagsZh": [
+   "TLA+",
+   "Lean 4",
+   "形式化"
+  ],
+  "tagsEn": [
+   "TLA+",
+   "Lean 4",
+   "Verification"
+  ]
+ },
+ "swarm": {
+  "titleZh": "并行蜂群",
+  "titleEn": "Swarm",
+  "descZh": "并行铺开 N 个 worker，收集结果后返回一份统一报告：覆盖、竞态、压力测试或探索。",
+  "descEn": "Fans out N parallel workers, drains them and returns one consolidated report for coverage, races, gauntlets or exploration.",
+  "whyZh": "需要并行覆盖大面积问题、做竞态排查或探索多种可能时使用。",
+  "whyEn": "Use for parallel coverage, races, gauntlets and broad exploration where one worker is not enough.",
+  "pointsZh": [
+   "先声明完成谓词与必须返回的产物",
+   "一条消息里同时启动所有 worker",
+   "丢弃缺少 SHA 与方法的结果并补齐，再汇总成结果表"
+  ],
+  "pointsEn": [
+   "States the done predicate and the required return artifact first",
+   "Spawns all workers in a single message",
+   "Drops results missing their SHAs or method and respawns once, then returns one report table"
+  ],
+  "tagsZh": [
+   "并行",
+   "子代理",
+   "报告"
+  ],
+  "tagsEn": [
+   "Parallel",
+   "Subagents",
+   "Reporting"
+  ]
+ },
+ "technical-writing": {
+  "titleZh": "技术写作标准",
+  "titleEn": "Technical Writing",
+  "descZh": "分层技术写作规范：Diátaxis 结构、Google 开发者文风、STE 指令规则与 Global English 句法。",
+  "descEn": "A layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules and Global English syntax.",
+  "whyZh": "写或审文档、RFC、README、PR 描述与提交信息时，让疲惫的工程师一遍读懂。",
+  "whyEn": "Use for docs, RFCs, READMEs, PR descriptions and commit messages so a tired engineer gets it on the first read.",
+  "pointsZh": [
+   "一篇文档只采用一种 Diátaxis 模式：教程、指南、参考或解释",
+   "一句一个指令，用短词与真实的符号、文件、命令名",
+   "消除歧义，并用 unslop 清理 AI 腔"
+  ],
+  "pointsEn": [
+   "One document, one Diátaxis mode: tutorial, guide, reference or explanation",
+   "One instruction per sentence; short everyday words and real symbol, file or flag names",
+   "Leaves no sentence open to two readings and applies unslop to remove AI tells"
+  ],
+  "tagsZh": [
+   "写作",
+   "Diátaxis",
+   "文档"
+  ],
+  "tagsEn": [
+   "Writing",
+   "Diátaxis",
+   "Documentation"
+  ]
+ },
+ "typescript-best-practices": {
+  "titleZh": "TypeScript 最佳实践",
+  "titleEn": "TypeScript Best Practices",
+  "descZh": "TypeScript 编码最佳实践：可辨识联合、品牌类型、边界解析、穷尽检查等，读写任何 .ts / .tsx 文件时应用。",
+  "descEn": "TypeScript best practices for reading or editing any .ts or .tsx file: discriminated unions, branded types, boundary parsing and exhaustive checks.",
+  "whyZh": "希望 Agent 在每次编辑 TypeScript 时自动遵守类型纪律、避免类型断言堆砌时使用。",
+  "whyEn": "Use when reading or editing any TypeScript file so the agent keeps type discipline by default.",
+  "pointsZh": [
+   "先应用 type-system-discipline 原则",
+   "用带 kind 判别字段的联合表达变体，不用可选字段袋",
+   "用品牌类型区分语义不同的原始值，并在边界只校验一次"
+  ],
+  "pointsEn": [
+   "Applies the type-system-discipline principle first",
+   "Models variants with a kind literal discriminant instead of optional-field bags",
+   "Brands primitives so they cannot be mixed up, validated once at the boundary"
+  ],
+  "tagsZh": [
+   "TypeScript",
+   "类型",
+   "规范"
+  ],
+  "tagsEn": [
+   "TypeScript",
+   "Types",
+   "Guidelines"
+  ]
+ },
+ "unslop": {
+  "titleZh": "去除 AI 味",
+  "titleEn": "Unslop",
+  "descZh": "删除任何文本里的 AI 腔：空洞的 -ing 短语、含糊归属、AI 高频词、模板化结构等。",
+  "descEn": "Cuts AI tells from any writing: empty trailing -ing phrases, vague attributions, AI vocabulary and templated structures.",
+  "whyZh": "当文案、文档或回复「一听就是 AI 写的」时使用，保留原意与语气。",
+  "whyEn": "Use when writing sounds like AI — keep the meaning and intended tone, remove the patterns.",
+  "pointsZh": [
+   "按稳定编号规则扫描并改写",
+   "消除无信息的尾随分词与模糊引用（要么命名来源，要么删除）",
+   "替换 AI 高频词与模板化结构"
+  ],
+  "pointsEn": [
+   "Scans and rewrites against stable rule ids",
+   "Removes empty trailing -ing phrases and vague attributions — name the source or delete it",
+   "Replaces AI vocabulary and templated structures while preserving meaning and tone"
+  ],
+  "tagsZh": [
+   "写作",
+   "去 AI 味",
+   "编辑"
+  ],
+  "tagsEn": [
+   "Writing",
+   "Editing",
+   "Anti-AI-slop"
+  ]
+ },
+ "why": {
+  "titleZh": "解释为什么这样设计",
+  "titleEn": "Why",
+  "descZh": "从记录而非代码出发回答「为什么 X 是这样工作的」「为什么当初选 Y」：查提交、PR 讨论与后续变更，并标注推断。",
+  "descEn": "Answers “why does X work this way” and “why did we pick Y” from the record — commits, PR discussions and later changes — with citations and marked inferences.",
+  "whyZh": "需要设计动机、回归原因、事后复盘或有数据支撑的阈值说明时使用；运行时行为交给 how。",
+  "whyEn": "Use for design rationale, regressions, postmortems or data-backed thresholds. Use how for runtime behaviour.",
+  "pointsZh": [
+   "读引入目标与每次后续改动的 commit、PR 讨论与其他记录",
+   "引用作者原话，把自己的推断明确标为推断",
+   "说明记录没有回答的部分"
+  ],
+  "pointsEn": [
+   "Reads the commits and PR discussions that introduced the target and every later change",
+   "Cites what authors wrote and marks its own inferences as inferences",
+   "Says explicitly what the record does not answer"
+  ],
+  "tagsZh": [
+   "代码考古",
+   "决策记录",
+   "架构"
+  ],
+  "tagsEn": [
+   "Rationale",
+   "Decision record",
+   "History"
+  ]
+ }
+}

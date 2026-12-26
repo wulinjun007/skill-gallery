@@ -32,6 +32,7 @@ export function PosterCard({ skill, lang, index, openLabel, onOpen, delay = 0, c
   const desc = pickText(skill.desc, lang)
   const origin = ORIGIN_LABEL[skill.origin]
   const originShort = skill.origin === 'matt' ? 'Matt' : skill.origin === 'pstack' ? 'pstack' : skill.origin === 'both' ? 'Matt × pstack' : lang === 'zh' ? 'Atlas' : 'Atlas pick'
+  const tags = lang === 'en' && skill.tagsEn?.length ? skill.tagsEn : skill.tags
 
   return (
     <article
@@ -78,10 +79,10 @@ export function PosterCard({ skill, lang, index, openLabel, onOpen, delay = 0, c
         </div>
         <p className="poster-card__desc">{desc}</p>
         <div className="poster-card__foot">
-          <span className="poster-card__slug mono">{skill.isExtra ? skill.repo : skill.slug}</span>
-          {!compact && lang === 'zh' && (
+          <span className="poster-card__slug mono">{skill.slug}</span>
+          {!compact && (
             <span className="poster-card__tags">
-              {skill.tags.slice(0, 2).map((tag) => (
+              {tags.slice(0, 2).map((tag) => (
                 <span key={tag} className="tag">
                   {tag}
                 </span>

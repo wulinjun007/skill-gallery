@@ -1,5 +1,6 @@
 import type { Bi, Collection, Lang, Origin, SkillItem } from '../types'
 import extraRaw from './repo_extra.json'
+import extraI18n from './extra_i18n.json'
 
 const BASE = import.meta.env.BASE_URL || '/'
 export const coverUrl = (slug: string) => `${BASE}covers/${slug}.svg`
@@ -13,7 +14,7 @@ export const LEVEL_INFO: Record<number, { short: Bi; name: Bi; color: string }> 
 }
 
 export const COLLECTIONS: { key: 'all' | Collection; label: Bi; en: string }[] = [
-  { key: 'all', label: { zh: '全部精品', en: 'All picks' }, en: 'All picks' },
+  { key: 'all', label: { zh: '全部主题', en: 'All topics' }, en: 'All topics' },
   { key: 'method', label: { zh: '方法论核心', en: 'Method core' }, en: 'Method core' },
   { key: 'design', label: { zh: '设计美学', en: 'Design & craft' }, en: 'Design & craft' },
   { key: 'web', label: { zh: '前端工程', en: 'Web engineering' }, en: 'Web engineering' },
@@ -797,26 +798,48 @@ export const GALLERY: SkillItem[] = [...CORE, ...PICKS]
 
 /* Extras: every remaining skill in both repositories, each with its own cover */
 interface ExtraRaw { name: string; slug: string; desc: string; origin: 'matt' | 'pstack'; dir: string; install: string; cover: string }
+interface ExtraLoc {
+  titleZh: string
+  titleEn: string
+  descZh: string
+  descEn: string
+  whyZh: string
+  whyEn: string
+  pointsZh: string[]
+  pointsEn: string[]
+  tagsZh: string[]
+  tagsEn: string[]
+}
+const EXTRA_LOC = extraI18n as Record<string, ExtraLoc>
 
 export const EXTRA: SkillItem[] = (extraRaw as ExtraRaw[]).map((e) => {
   const isMatt = e.origin === 'matt'
+  const loc = EXTRA_LOC[e.slug]
   return {
     slug: e.slug,
-    title: { zh: e.name, en: e.name },
-    kicker: { zh: isMatt ? 'mattpocock/skills' : 'pstack · 土豆姐', en: isMatt ? 'mattpocock/skills' : 'pstack · Lauren Tan' },
-    desc: { zh: e.desc || 'Original skill from the repository.', en: e.desc || 'Original skill from the repository.' },
-    why: {
-      zh: isMatt ? '来自 Matt Pocock 的 mattpocock/skills 仓库的原仓库技能，按仓库原文收录。' : '来自土豆姐（Lauren Tan）pstack 仓库的原仓库技能，按仓库原文收录。',
-      en: isMatt ? 'An original skill from Matt Pocock’s mattpocock/skills repository, included with its upstream description.' : 'An original skill from Lauren Tan’s pstack repository, included with its upstream description.',
+    title: { zh: loc?.titleZh || e.name, en: loc?.titleEn || e.name },
+    kicker: {
+      zh: isMatt ? 'Matt Pocock · mattpocock/skills' : '土豆姐 Lauren Tan · pstack',
+      en: isMatt ? 'Matt Pocock · mattpocock/skills' : 'Lauren Tan · pstack',
     },
-    points: { zh: [], en: [] },
+    desc: { zh: loc?.descZh || e.desc, en: loc?.descEn || e.desc },
+    why: {
+      zh:
+        loc?.whyZh ||
+        (isMatt ? '来自 Matt Pocock 的 mattpocock/skills 仓库的原仓库技能。' : '来自土豆姐（Lauren Tan）pstack 仓库的原仓库技能。'),
+      en:
+        loc?.whyEn ||
+        (isMatt ? 'An original skill from Matt Pocock’s mattpocock/skills repository.' : 'An original skill from Lauren Tan’s pstack repository.'),
+    },
+    points: { zh: loc?.pointsZh || [], en: loc?.pointsEn || [] },
     author: isMatt ? 'Matt Pocock' : 'Lauren Tan（土豆姐）',
     origin: e.origin,
     repo: e.origin === 'matt' ? 'mattpocock/skills' : 'backnotprop/pstack',
     repoUrl: e.origin === 'matt' ? 'https://github.com/mattpocock/skills' : 'https://github.com/backnotprop/pstack',
     install: e.install,
     collection: 'index',
-    tags: [isMatt ? 'Matt Pocock' : 'pstack', 'repo index'],
+    tags: loc?.tagsZh || [isMatt ? 'Matt Pocock' : 'pstack'],
+    tagsEn: loc?.tagsEn || [isMatt ? 'Matt Pocock' : 'pstack'],
     cover: `${BASE}covers/${e.slug}.svg`,
     isExtra: true,
   }

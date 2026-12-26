@@ -12,10 +12,12 @@ interface Props {
 
 const RAIL = [
   { id: 'method', no: '01', zh: '方法', en: 'Method' },
-  { id: 'gallery', no: '02', zh: '画廊', en: 'Gallery' },
-  { id: 'index', no: '03', zh: '全库', en: 'Index' },
-  { id: 'origins', no: '04', zh: '来源', en: 'Origins' },
+  { id: 'index', no: '02', zh: '原仓库', en: 'Repo' },
+  { id: 'gallery', no: '03', zh: '画廊', en: 'Gallery' },
+  { id: 'catalog', no: '04', zh: '全量目录', en: 'Catalog' },
+  { id: 'origins', no: '05', zh: '来源', en: 'Origins' },
 ]
+const RAIL_IDS = RAIL.map((r) => r.id)
 
 function Rail({ lang, active }: { lang: Lang; active: string }) {
   const progress = useScrollProgress()
@@ -46,7 +48,7 @@ function Rail({ lang, active }: { lang: Lang; active: string }) {
 }
 
 export function Chrome({ lang, theme, t, onToggleTheme }: Props) {
-  const active = useActiveSection(['method', 'gallery', 'index', 'origins'])
+  const active = useActiveSection(RAIL_IDS)
   return (
     <>
       <Rail lang={lang} active={active} />
